@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+models/*.pth
+outputs/metrics/*.json
+outputs/plots/*.png
+outputs/predictions/*.png
+data/splits/*.csv
