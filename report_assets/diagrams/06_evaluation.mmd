@@ -1,0 +1,14 @@
+flowchart TD
+    N0_0["Load selected checkpoint<br/>epoch 3 for both runs"]
+    N1_0["Only test manifest rows<br/>489 images; fixed transforms"]
+    N2_0["model.eval + inference_mode<br/>forward logits -> softmax"]
+    N3_0["Record path, actual label<br/>prediction and both scores"]
+    N4_0["Confusion matrix<br/>[[TN,FP],[FN,TP]]"]
+    N5_0["Accuracy / precision / recall / F1<br/>specificity / balanced accuracy"]
+    N6_0["Persist separate model artifacts<br/>no checkpoint changes"]
+    N0_0 --> N1_0
+    N1_0 --> N2_0
+    N2_0 --> N3_0
+    N3_0 --> N4_0
+    N4_0 --> N5_0
+    N5_0 --> N6_0

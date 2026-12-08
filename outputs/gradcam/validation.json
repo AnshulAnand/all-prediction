@@ -1,0 +1,59 @@
+{
+  "preexisting_artifacts_checked": 30,
+  "all_preexisting_artifacts_unchanged": true,
+  "maximum_probability_delta_with_gradcam": 0,
+  "probability_tolerance": 1e-06,
+  "png_files_verified": 29,
+  "cases": [
+    {
+      "case": "true_negative",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-014.jpg",
+      "predicted_class": "Benign",
+      "confidence": 0.9698814153671265,
+      "heatmap_shape": [
+        224,
+        224
+      ],
+      "probability_delta": 0.0
+    },
+    {
+      "case": "true_positive",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Early\\WBC-Malignant-Early-009.jpg",
+      "predicted_class": "ALL",
+      "confidence": 0.9994250535964966,
+      "heatmap_shape": [
+        224,
+        224
+      ],
+      "probability_delta": 0.0
+    },
+    {
+      "case": "false_positive",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-059.jpg",
+      "predicted_class": "ALL",
+      "confidence": 0.5840511322021484,
+      "heatmap_shape": [
+        224,
+        224
+      ],
+      "probability_delta": 0.0
+    },
+    {
+      "case": "false_negative",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-153.jpg",
+      "predicted_class": "Benign",
+      "confidence": 0.5865923166275024,
+      "heatmap_shape": [
+        224,
+        224
+      ],
+      "probability_delta": 0.0
+    }
+  ],
+  "model_eval_mode": true,
+  "target_hooks_remaining": 0,
+  "parameter_gradients_untouched": true,
+  "unit_tests_passed": 12,
+  "windows_viewer_test": "os.startfile dispatch mocked; no desktop viewer opened",
+  "blockers": []
+}

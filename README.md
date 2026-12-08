@@ -1,6 +1,12 @@
 # Deep Learning-Based Detection of Acute Lymphoblastic Leukemia from Microscopic Blood Smear Images
 
-This academic computer-aided image-screening prototype studies whether ImageNet transfer learning with EfficientNet-B0 separates benign cell images from images labeled as acute lymphoblastic leukemia (ALL). It classifies **individual microscopic images**, not patients. The immediate Phase 1 output is a trained binary classifier, measured held-out metrics, plots, and a reproducible notebook.
+This completed academic computer-aided image-screening project classifies **individual microscopic images**, not patients. The final submission comprises three phases:
+
+1. **Phase 1 — EfficientNet-B0:** dataset preparation, preprocessing, transfer learning, training, held-out evaluation and single-image inference.
+2. **Phase 2 — Explainable AI using Grad-CAM:** native class-logit attribution, heatmaps, overlays and unified CLI prediction.
+3. **Phase 3 — Comparative Model Analysis:** a custom CNN trained from scratch, held-out evaluation and descriptive statistical comparison on the identical split.
+
+The final user-facing academic demonstration is `python main.py predict --image PATH --gradcam`, with optional `--target-class Benign|ALL`. The self-contained report and presentation evidence is in [report_assets/PROJECT_FINAL_SUMMARY.md](report_assets/PROJECT_FINAL_SUMMARY.md), with exact results, figures, diagrams, a viva guide and an 18-slide outline. `report_assets.zip` packages this directory for transfer. No patient-level diagnostic, clinical or malignant-cell-localization validation is claimed.
 
 ## Dataset and labels
 
@@ -56,7 +62,7 @@ models/              best_efficientnet_b0.pth
 outputs/metrics/     training_history.json, test_metrics.json
 outputs/plots/       class distribution, samples, curves, confusion matrix
 outputs/predictions/ sample_predictions.png
-app/                 future Phase 2 application notes
+app/                 local Streamlit academic demonstration application
 ```
 
 The positive class is ALL. Test precision, recall (sensitivity), and F1 are for ALL. A false negative is an actual ALL image predicted Benign; review its count along with accuracy.
@@ -67,6 +73,111 @@ The best checkpoint was epoch 3. On 489 held-out **images**, accuracy was **98.5
 
 ## Roadmap and limitations
 
-Phase 2 will add image upload, prediction confidence, and Grad-CAM through a web application. Phase 3 will compare the same splits against a simple custom CNN. Current limitations include a relatively small dataset, no verified patient-level split, one initial architecture, and image-level labels that do not establish a clinical diagnosis. Grad-CAM will not validate medical reasoning.
+All three core ML phases are complete. See [the comparison experiment guide](docs/11_CUSTOM_CNN_COMPARISON.md), `notebooks/02_custom_cnn_comparison.ipynb`, and [the final academic evidence](report_assets/FINAL_RESULTS.md). Both models use one seed and three completed epochs. Current limitations include class imbalance, unverified patient separation, possible patient leakage, architectural/pretraining confounding, no calibrated confidence, and no independent external or clinical validation. Grad-CAM does not validate medical reasoning or malignant-cell localization. Future research includes authoritative patient-group splits, external data, controlled multi-seed experiments, calibration and expert explanation assessment. These are proposed studies, not completed results.
+
+| Held-out image metric | EfficientNet-B0 | Custom CNN |
+|---|---:|---:|
+| Accuracy | 98.5685% | 89.9796% |
+| ALL precision | 98.5680% | 89.5879% |
+| ALL recall | 99.7585% | 99.7585% |
+| ALL F1 | 99.1597% | 94.4000% |
+| Specificity | 92.0000% | 36.0000% |
+| Balanced accuracy | 95.8792% | 67.8792% |
+| Matrix (actual rows, Benign/ALL) | `[[69,6],[1,413]]` | `[[27,48],[1,413]]` |
+
+Equal ALL recall does not mean identical errors: EfficientNet misses Pre-153, while the CNN misses Pre-414. EfficientNet has 42 fewer false positives. This initial three-epoch CNN result does not represent its maximum achievable performance. Timing comes from separate CPU sessions and is not a controlled speed benchmark.
+
+## Repository extras outside the academic submission
+
+The existing standalone Streamlit utility and its documentation are retained as unrelated repository extras. They are excluded from the final report, presentation, technology stack, architecture, objectives, figures, conclusions, viva material and academic verification. They are not a project milestone. No screenshots or application-specific validation artifacts are included in `report_assets/`.
+
+From the project root in Windows PowerShell:
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+```
+
+Open `http://127.0.0.1:8501`. The **Image Analysis** tab accepts JPEG/PNG uploads or
+verified held-out examples, displays prediction scores and selectable-class
+Grad-CAM, and downloads a combined PNG. **Model Performance** reads saved dataset,
+split, metric and model-size statistics and displays the existing comparison
+figures. **About Project** explains the methodology and limitations.
+
+The app caches the trained EfficientNet model with a shared request lock and
+directly calls `src.predict.infer_image`. Analysis results and downloads remain
+in memory; no experiment files are rewritten. It provides no training or
+evaluation controls. See [setup, tests and screenshot instructions](docs/13_STREAMLIT_APPLICATION.md).
+
+## Phase 2: Grad-CAM and unified CLI inference
+
+```powershell
+python main.py predict --image "C:\path\to\cell.jpg"
+python main.py predict --image "C:\path\to\cell.jpg" --gradcam
+python main.py predict --image "C:\path\to\cell.jpg" --gradcam --target-class ALL
+python main.py predict --image "C:\path\to\cell.jpg" --gradcam --show
+.venv\Scripts\python.exe -B -m src.gradcam_report
+```
+
+The original prediction JSON is unchanged without `--gradcam`. Enabled predictions
+save `original.png`, `heatmap.png`, `overlay.png`, `visualization.png`, and
+`prediction.json` in a new collision-resistant directory under `outputs/gradcam/`.
+`--show` opens the saved figure with Windows' PNG viewer, independent of the Agg
+backend. The report generator selects actual held-out correct Benign/ALL and
+false-positive/false-negative cases and writes a separate report run without
+rewriting old metrics. See [Grad-CAM implementation and actual examples](docs/12_GRADCAM_EXPLAINED.md).
+
+For Python integration, import the in-memory API directly (the Streamlit app wraps
+this call in `src.app_support.ModelRuntime` for serialized shared-model access):
+
+```python
+from src.predict import load_model, infer_image
+model, device = load_model()  # cache this pair in the app
+result = infer_image(pil_image_or_path, model=model, device=device, gradcam=True)
+# result: predicted_class, confidence, probabilities, original (PIL),
+# heatmap (float32 HxW array), overlay (PIL), explained_class, gradcam metadata
+```
+
+Core inference does not save files, display windows, or launch subprocesses.
+Grad-CAM uses one forward pass, stays in evaluation mode and updates no weights.
+Confidence is an uncalibrated softmax score, not a disease probability.
+
+## Phase 3 commands
+
+```powershell
+.venv\Scripts\python.exe -B main.py train-cnn --epochs 3 --batch-size 16 --learning-rate 0.001
+.venv\Scripts\python.exe -B main.py evaluate-cnn --batch-size 16
+.venv\Scripts\python.exe -B main.py compare
+```
+
+These commands reuse the existing manifest and save to `outputs/custom_cnn/` and
+`outputs/comparison/`, without replacing Phase 1 files. Choose new `--run-dir` and
+`--comparison-dir` destinations for subsequent runs. The earlier presentation
+guides describe Phase 1; the Phase 3 guide above records the new comparison.
+
+## Final audit and academic evidence
+
+Safe verification commands (exclude unrelated utility tests):
+
+```powershell
+.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_baseline.py -v
+.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_gradcam.py -v
+.venv\Scripts\python.exe -B main.py predict --image "C:\Users\anand\Downloads\archive\Original\Benign\WBC-Benign-014.jpg" --gradcam
+```
+
+The final audit checked both checkpoint metadata/selection, all 3,256 readable
+Original images, exact held-out path/label alignment, recomputed metrics,
+Benign/ALL Grad-CAM, explicit targets and preservation hashes. No model training
+or split regeneration was performed. `scripts/audit_core.py` records the audit
+and refuses to replace an existing report directory. `scripts/build_academic_assets.py`
+builds numerical charts and methodology diagrams from audited artifacts.
+See [the completion checklist](report_assets/COMPLETION_CHECKLIST.md) and
+[complete file list](report_assets/GENERATED_FILES.txt).
+
+The public dataset citation is matched and independently corroborated, but exact
+local archive version/license/download metadata and patient identities remain
+unverified. Historical EfficientNet CPU identity and detailed package versions
+were not logged; current audit environment is recorded separately. Do not rerun
+prepare, train, evaluate or all merely to display saved results: these may replace
+artifacts. Read the executed notebooks without running their preparation cells.
 
 > This system is developed as an academic computer-aided image screening prototype. It classifies microscopic blood-cell images based on learned visual patterns and is not intended to provide a definitive clinical diagnosis of Acute Lymphoblastic Leukemia. Actual diagnosis requires evaluation by qualified medical professionals using appropriate clinical and laboratory tests.

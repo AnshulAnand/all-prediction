@@ -1,0 +1,21 @@
+{
+  "core_tests_passed": 12,
+  "original_core_files_preserved": 86,
+  "all_original_files_preserved_including_nonacademic_extras": true,
+  "readable_original_images": 3256,
+  "aligned_test_images_per_model": 489,
+  "metrics_recomputed_from_predictions": true,
+  "comparison_artifacts_consistent": true,
+  "checkpoint_selection_verified": true,
+  "gradcam_benign_all_and_explicit_target_verified": true,
+  "model_state_unchanged_in_memory": true,
+  "no_training_or_split_regeneration": true,
+  "figure_files": 38,
+  "diagram_sources": 9,
+  "copied_source_figures_byte_identical": true,
+  "json_valid": true,
+  "local_figure_references_resolve": true,
+  "core_tests_file": "audit/core_tests.txt",
+  "safe_cli_smoke": "audit/cli_smoke.json",
+  "preservation_file": "audit/preservation.json"
+}

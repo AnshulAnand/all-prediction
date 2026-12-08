@@ -1,0 +1,17 @@
+flowchart TD
+    N0_0["Same saved test manifest<br/>Benign 75 / ALL 414"]
+    N1_0["EfficientNet saved predictions<br/>[[69,6],[1,413]]"]
+    N1_1["CNN saved predictions<br/>[[27,48],[1,413]]"]
+    N2_0["Check path and truth alignment<br/>489 one-to-one records"]
+    N3_0["Compare actual metrics<br/>ALL positive + Benign specificity"]
+    N4_0["Paired correctness counts<br/>439 both correct / 6 both wrong"]
+    N5_0["Record budget and provenance<br/>pretraining / parameters / time"]
+    N6_0["Descriptive comparison<br/>no causal or clinical superiority claim"]
+    N0_0 --> N1_0
+    N0_0 --> N1_1
+    N1_0 --> N2_0
+    N1_1 --> N2_0
+    N2_0 --> N3_0
+    N3_0 --> N4_0
+    N4_0 --> N5_0
+    N5_0 --> N6_0

@@ -1,0 +1,5 @@
+# Preserve experimental evidence bytes and their recorded SHA-256 hashes.
+report_assets/** -text
+outputs/** -text
+*.ipynb -text
+*.zip -text

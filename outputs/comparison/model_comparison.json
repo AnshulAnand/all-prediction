@@ -1,0 +1,129 @@
+{
+  "models": [
+    {
+      "accuracy": 0.9856850715746421,
+      "precision": 0.9856801909307876,
+      "recall": 0.9975845410628019,
+      "f1": 0.9915966386554622,
+      "true_negative": 69,
+      "false_positive": 6,
+      "false_negative": 1,
+      "true_positive": 413,
+      "confusion_matrix": [
+        [
+          69,
+          6
+        ],
+        [
+          1,
+          413
+        ]
+      ],
+      "positive_class": "ALL",
+      "test_images": 489,
+      "checkpoint_epoch": 3,
+      "split_method": "stratified_image_level",
+      "seed": 42,
+      "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+      "specificity": 0.92,
+      "balanced_accuracy": 0.9587922705314009,
+      "model": "EfficientNet-B0",
+      "pretraining": "ImageNet IMAGENET1K_V1",
+      "total_parameters": 4010110,
+      "trainable_parameters": 2562,
+      "checkpoint_size_bytes": 16361415,
+      "checkpoint_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+      "split_sha256": null,
+      "device": "cpu (saved notebook)",
+      "hardware_details": "Historical CPU model/thread count not recorded",
+      "training_seconds": 201.34990499998094,
+      "completed_epochs": 3,
+      "batch_size": 16,
+      "learning_rate": 0.001
+    },
+    {
+      "accuracy": 0.8997955010224948,
+      "precision": 0.89587852494577,
+      "recall": 0.9975845410628019,
+      "f1": 0.944,
+      "true_negative": 27,
+      "false_positive": 48,
+      "false_negative": 1,
+      "true_positive": 413,
+      "confusion_matrix": [
+        [
+          27,
+          48
+        ],
+        [
+          1,
+          413
+        ]
+      ],
+      "positive_class": "ALL",
+      "test_images": 489,
+      "specificity": 0.36,
+      "balanced_accuracy": 0.6787922705314009,
+      "model": "Custom CNN",
+      "checkpoint_epoch": 3,
+      "checkpoint_size_bytes": 296371,
+      "checkpoint_sha256": "2d17336a6ef6b0e5d1f3b096c317d49f3a9b5c8fb57c300ba9066d2924a0aa45",
+      "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+      "device": "cpu",
+      "seed": 42,
+      "split_method": "stratified_image_level",
+      "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+      "total_parameters": 23714,
+      "trainable_parameters": 23714,
+      "pretraining": "none; random initialization",
+      "training_seconds": 91.82817629980855,
+      "completed_epochs": 3,
+      "batch_size": 16,
+      "learning_rate": 0.001
+    }
+  ],
+  "cnn_environment": {
+    "model": "Custom CNN",
+    "pretraining": "none; random initialization",
+    "seed": 42,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "loss": "unweighted CrossEntropyLoss",
+    "requested_epochs": 3,
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "torch_threads": 6,
+    "device_name": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "num_workers": 0,
+    "image_size": 224,
+    "split_method": "stratified_image_level",
+    "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+    "split_counts": {
+      "train": 2279,
+      "test": 489,
+      "val": 488
+    },
+    "started_utc": "2026-12-08T12:27:20.712021+00:00",
+    "total_parameters": 23714,
+    "trainable_parameters": 23714,
+    "fit_wall_seconds": 91.84050090005621,
+    "training_seconds": 91.82817629980855,
+    "completed_epochs": 3,
+    "checkpoint_epoch": 3
+  },
+  "limitations": [
+    "Image-level split; patient overlap cannot be ruled out.",
+    "One seed and short training budgets; no statistical superiority claim.",
+    "EfficientNet uses external pretraining and head training; CNN learns all weights from scratch.",
+    "Historical EfficientNet hardware details and manifest hash were not recorded; comparison reuses its saved results and preserved local manifest.",
+    "Training time is sum of train+validation epoch seconds; timings are from separate sessions.",
+    "Checkpoint bytes include optimizer state and metadata, not just model weights.",
+    "Frozen EfficientNet feature parameters still allowed BatchNorm running-statistic updates during training.",
+    "Academic image screening only; no clinical or patient-level validation."
+  ]
+}

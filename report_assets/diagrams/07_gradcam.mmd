@@ -1,0 +1,16 @@
+flowchart TD
+    N0_0["Eval model + normalized image<br/>input requires_grad=True"]
+    N1_0["Forward hook on features.8<br/>activation [1,1280,7,7]"]
+    N2_0["One forward -> two logits<br/>choose predicted or explicit class"]
+    N3_0["autograd.grad(class logit, A)<br/>no optimizer or parameter update"]
+    N4_0["Spatial mean of gradients<br/>channel weights alpha_k"]
+    N5_0["ReLU(sum alpha_k * A_k)<br/>zero-safe normalization"]
+    N6_0["Bilinear resize to original size<br/>inferno heatmap + RGB overlay"]
+    N7_0["finally: remove hook<br/>return detached data"]
+    N0_0 --> N1_0
+    N1_0 --> N2_0
+    N2_0 --> N3_0
+    N3_0 --> N4_0
+    N4_0 --> N5_0
+    N5_0 --> N6_0
+    N6_0 --> N7_0

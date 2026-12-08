@@ -1,0 +1,16 @@
+flowchart TD
+    N0_0["Seed Python / NumPy / Torch<br/>42; load unchanged manifest"]
+    N1_0["Create model and AdamW<br/>LR 0.001; batch 16"]
+    N2_0["Training batches<br/>forward -> cross-entropy"]
+    N3_0["zero_grad -> backward<br/>optimizer.step"]
+    N4_0["Validation pass after epoch<br/>eval mode; no weight update"]
+    N5_0["If validation loss improves<br/>save selected checkpoint"]
+    N6_0["Record history and time<br/>repeat requested epochs"]
+    N7_0["Test is not used for<br/>checkpoint selection"]
+    N0_0 --> N1_0
+    N1_0 --> N2_0
+    N2_0 --> N3_0
+    N3_0 --> N4_0
+    N4_0 --> N5_0
+    N5_0 --> N6_0
+    N6_0 --> N7_0

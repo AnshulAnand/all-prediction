@@ -1,0 +1,17 @@
+test_best_checkpoint_uses_loss_even_when_accuracy_increases (test_baseline.BaselineTests.test_best_checkpoint_uses_loss_even_when_accuracy_increases) ... ok
+test_cnn_shape_and_all_blocks_receive_gradients (test_baseline.BaselineTests.test_cnn_shape_and_all_blocks_receive_gradients) ... ok
+test_existing_outputs_refused (test_baseline.BaselineTests.test_existing_outputs_refused) ... ok
+test_specificity_uses_actual_benign_denominator (test_baseline.BaselineTests.test_specificity_uses_actual_benign_denominator) ... ok
+test_gradient_map_matches_independent_linear_head_cam (test_gradcam.GradCAMTests.test_gradient_map_matches_independent_linear_head_cam) ... ok
+test_hook_removed_when_gradient_computation_fails (test_gradcam.GradCAMTests.test_hook_removed_when_gradient_computation_fails) ... ok
+test_nonfinite_model_output_cleanup_and_inference_mode_rejected (test_gradcam.GradCAMTests.test_nonfinite_model_output_cleanup_and_inference_mode_rejected) ... ok
+test_nonsquare_pil_and_windows_viewer_dispatch (test_gradcam.GradCAMTests.test_nonsquare_pil_and_windows_viewer_dispatch) ... ok
+test_real_predictions_gradient_flow_single_forward_and_no_mutation (test_gradcam.GradCAMTests.test_real_predictions_gradient_flow_single_forward_and_no_mutation) ... ok
+test_repeated_targets_pil_input_and_hooks (test_gradcam.GradCAMTests.test_repeated_targets_pil_input_and_hooks) ... ok
+test_unique_paths_for_identical_source_names (test_gradcam.GradCAMTests.test_unique_paths_for_identical_source_names) ... ok
+test_zero_map_nonfinite_and_invalid_inputs (test_gradcam.GradCAMTests.test_zero_map_nonfinite_and_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.468s
+
+OK

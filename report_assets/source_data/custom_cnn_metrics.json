@@ -1,0 +1,35 @@
+{
+  "accuracy": 0.8997955010224948,
+  "precision": 0.89587852494577,
+  "recall": 0.9975845410628019,
+  "f1": 0.944,
+  "true_negative": 27,
+  "false_positive": 48,
+  "false_negative": 1,
+  "true_positive": 413,
+  "confusion_matrix": [
+    [
+      27,
+      48
+    ],
+    [
+      1,
+      413
+    ]
+  ],
+  "positive_class": "ALL",
+  "test_images": 489,
+  "specificity": 0.36,
+  "balanced_accuracy": 0.6787922705314009,
+  "model": "Custom CNN",
+  "checkpoint_epoch": 3,
+  "checkpoint_size_bytes": 296371,
+  "checkpoint_sha256": "2d17336a6ef6b0e5d1f3b096c317d49f3a9b5c8fb57c300ba9066d2924a0aa45",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "device": "cpu",
+  "seed": 42,
+  "split_method": "stratified_image_level",
+  "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+  "total_parameters": 23714,
+  "trainable_parameters": 23714
+}

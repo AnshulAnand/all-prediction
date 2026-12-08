@@ -19,3 +19,22 @@ def unfreeze_last_blocks(model: nn.Module, count: int = 2) -> None:
     for block in list(model.features.children())[-count:]:
         for parameter in block.parameters():
             parameter.requires_grad = True
+
+
+class CustomCNN(nn.Module):
+    """Small randomly initialized baseline; no pretrained weights or BatchNorm."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        blocks = []
+        channels = 3
+        for output_channels in (16, 32, 64):
+            blocks.extend([nn.Conv2d(channels, output_channels, 3, padding=1),
+                           nn.ReLU(), nn.MaxPool2d(2)])
+            channels = output_channels
+        self.features = nn.Sequential(*blocks)
+        self.pool = nn.AdaptiveAvgPool2d(1)
+        self.classifier = nn.Linear(64, 2)
+
+    def forward(self, images):
+        return self.classifier(self.pool(self.features(images)).flatten(1))

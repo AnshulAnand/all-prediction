@@ -1,0 +1,60 @@
+{
+  "model": "Custom CNN",
+  "pretraining": "none; random initialization",
+  "seed": 42,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "loss": "unweighted CrossEntropyLoss",
+  "requested_epochs": 3,
+  "device": "cpu",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "python": "3.13.2",
+  "torch": "2.14.0+cpu",
+  "torch_threads": 6,
+  "device_name": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "num_workers": 0,
+  "image_size": 224,
+  "split_method": "stratified_image_level",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "split_counts": {
+    "train": 2279,
+    "test": 489,
+    "val": 488
+  },
+  "started_utc": "2026-12-08T12:27:20.712021+00:00",
+  "total_parameters": 23714,
+  "trainable_parameters": 23714,
+  "fit_wall_seconds": 91.84050090005621,
+  "training_seconds": 91.82817629980855,
+  "completed_epochs": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.42492773741836765,
+      "train_accuracy": 0.8451075032909171,
+      "val_loss": 0.41471668870234096,
+      "val_accuracy": 0.8442622950819673,
+      "seconds": 32.41158999991603
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.403688120692903,
+      "train_accuracy": 0.8451075032909171,
+      "val_loss": 0.3915283069258831,
+      "val_accuracy": 0.8442622950819673,
+      "seconds": 29.67787000001408
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3315753961875283,
+      "train_accuracy": 0.8810881965774463,
+      "val_loss": 0.28813420175040355,
+      "val_accuracy": 0.889344262295082,
+      "seconds": 29.738716299878433
+    }
+  ],
+  "checkpoint_epoch": 3
+}

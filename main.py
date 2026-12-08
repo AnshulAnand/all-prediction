@@ -57,20 +57,50 @@ def evaluate(splits, batch_size: int):
 
 def main():
     parser = argparse.ArgumentParser(description="Academic ALL cell-image screening experiment")
-    parser.add_argument("command", choices=["prepare", "train", "evaluate", "predict", "all"])
+    parser.add_argument("command", choices=["prepare", "train", "evaluate", "predict", "all",
+                                           "train-cnn", "evaluate-cnn", "compare"])
     parser.add_argument("--dataset-root", type=Path, default=config.DATASET_ROOT)
-    parser.add_argument("--epochs", type=int, default=config.NUM_EPOCHS)
+    parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=config.BATCH_SIZE)
     parser.add_argument("--image", type=Path)
+    parser.add_argument("--gradcam", action="store_true", help="Explain the predicted EfficientNet class")
+    parser.add_argument("--target-class", choices=["Benign", "ALL"], help="Explain this class instead")
+    parser.add_argument("--show", action="store_true", help="Open Grad-CAM figure in the Windows image viewer")
+    parser.add_argument("--learning-rate", type=float, default=config.LEARNING_RATE)
+    parser.add_argument("--run-dir", type=Path, default=config.PROJECT_ROOT / "outputs" / "custom_cnn")
+    parser.add_argument("--comparison-dir", type=Path, default=config.PROJECT_ROOT / "outputs" / "comparison")
     args = parser.parse_args()
+    if (args.gradcam or args.target_class is not None or args.show) and args.command != "predict":
+        parser.error("Grad-CAM options require the predict command")
+    if (args.target_class is not None or args.show) and not args.gradcam:
+        parser.error("--target-class and --show require --gradcam")
+    if args.command in ("train-cnn", "evaluate-cnn", "compare"):
+        from src.baseline import train_cnn, evaluate_cnn, compare_models
+        if args.command == "train-cnn":
+            train_cnn(args.run_dir, args.epochs if args.epochs is not None else 3,
+                      args.batch_size, args.learning_rate)
+        elif args.command == "evaluate-cnn":
+            evaluate_cnn(args.run_dir, args.batch_size)
+        else:
+            compare_models(args.run_dir, args.comparison_dir)
+        return
     if args.command == "predict":
         if args.image is None:
             parser.error("predict requires --image PATH")
-        print(json.dumps(predict_image(args.image), indent=2))
+        if args.gradcam:
+            from src.predict import infer_image
+            from src.gradcam_outputs import save_gradcam, show_visualization
+            result = infer_image(args.image, gradcam=True, target_class=args.target_class)
+            metadata = save_gradcam(result, str(args.image.resolve()))
+            print(json.dumps(metadata, indent=2))
+            if args.show:
+                show_visualization(metadata["gradcam"]["files"]["visualization"])
+        else:
+            print(json.dumps(predict_image(args.image), indent=2))
         return
     splits = prepare(args.dataset_root) if args.command in ("prepare", "all") else load_splits()
     if args.command in ("train", "all"):
-        train(splits, args.epochs, args.batch_size)
+        train(splits, args.epochs if args.epochs is not None else config.NUM_EPOCHS, args.batch_size)
     if args.command in ("evaluate", "all"):
         evaluate(splits, args.batch_size)
 

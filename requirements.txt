@@ -6,3 +6,4 @@ scikit-learn>=1.6,<2
 matplotlib>=3.9,<4
 Pillow>=11,<13
 notebook>=7,<8
+streamlit>=1.50,<2

@@ -1,0 +1,129 @@
+{
+  "streamlit_version": "1.68.0",
+  "url": "http://127.0.0.1:8501",
+  "http_status": {
+    "/": 200,
+    "/_stcore/health": 200
+  },
+  "unit_tests_passed": 18,
+  "preexisting_artifacts_checked": 86,
+  "all_preexisting_artifacts_unchanged": true,
+  "actual_dataset_images": 3256,
+  "actual_split_counts": {
+    "train": 2279,
+    "test": 489,
+    "val": 488
+  },
+  "models": [
+    {
+      "accuracy": 0.9856850715746421,
+      "precision": 0.9856801909307876,
+      "recall": 0.9975845410628019,
+      "f1": 0.9915966386554622,
+      "true_negative": 69,
+      "false_positive": 6,
+      "false_negative": 1,
+      "true_positive": 413,
+      "confusion_matrix": [
+        [
+          69,
+          6
+        ],
+        [
+          1,
+          413
+        ]
+      ],
+      "positive_class": "ALL",
+      "test_images": 489,
+      "checkpoint_epoch": 3,
+      "split_method": "stratified_image_level",
+      "seed": 42,
+      "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+      "specificity": 0.92,
+      "balanced_accuracy": 0.9587922705314009,
+      "model": "EfficientNet-B0",
+      "pretraining": "ImageNet IMAGENET1K_V1",
+      "total_parameters": 4010110,
+      "trainable_parameters": 2562,
+      "checkpoint_size_bytes": 16361415,
+      "checkpoint_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+      "split_sha256": null,
+      "device": "cpu (saved notebook)",
+      "hardware_details": "Historical CPU model/thread count not recorded",
+      "training_seconds": 201.34990499998094,
+      "completed_epochs": 3,
+      "batch_size": 16,
+      "learning_rate": 0.001
+    },
+    {
+      "accuracy": 0.8997955010224948,
+      "precision": 0.89587852494577,
+      "recall": 0.9975845410628019,
+      "f1": 0.944,
+      "true_negative": 27,
+      "false_positive": 48,
+      "false_negative": 1,
+      "true_positive": 413,
+      "confusion_matrix": [
+        [
+          27,
+          48
+        ],
+        [
+          1,
+          413
+        ]
+      ],
+      "positive_class": "ALL",
+      "test_images": 489,
+      "specificity": 0.36,
+      "balanced_accuracy": 0.6787922705314009,
+      "model": "Custom CNN",
+      "checkpoint_epoch": 3,
+      "checkpoint_size_bytes": 296371,
+      "checkpoint_sha256": "2d17336a6ef6b0e5d1f3b096c317d49f3a9b5c8fb57c300ba9066d2924a0aa45",
+      "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+      "device": "cpu",
+      "seed": 42,
+      "split_method": "stratified_image_level",
+      "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+      "total_parameters": 23714,
+      "trainable_parameters": 23714,
+      "pretraining": "none; random initialization",
+      "training_seconds": 91.82817629980855,
+      "completed_epochs": 3,
+      "batch_size": 16,
+      "learning_rate": 0.001
+    }
+  ],
+  "examples_available": [
+    "Correct Benign",
+    "Correct ALL",
+    "False positive",
+    "False negative"
+  ],
+  "tested_concurrent_requests": 4,
+  "app_test_cases": [
+    "Correct Benign",
+    "Correct ALL",
+    "False positive",
+    "False negative"
+  ],
+  "tested_targets": [
+    "Predicted class",
+    "Benign",
+    "ALL"
+  ],
+  "screenshots_generated": [],
+  "screenshot_limitations": [
+    "Browser access host unavailable",
+    "Native Chrome window not usable"
+  ],
+  "manual_capture_instructions": "docs/13_STREAMLIT_APPLICATION.md",
+  "remaining_limitations": [
+    "Upload adapter tested with real file bytes; actual browser upload widget not driven",
+    "Visual screenshot inspection unavailable"
+  ],
+  "dashboard_load_warnings": []
+}

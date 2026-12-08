@@ -1,0 +1,17 @@
+flowchart TD
+    N0_0["main.py predict --image PATH<br/>optional --gradcam / --target-class"]
+    N1_0["load_model: restore checkpoint<br/>pretrained=False; eval mode"]
+    N2_0["infer_image: PIL RGB +<br/>shared deterministic transform"]
+    N3_0["Plain inference<br/>original four-field JSON"]
+    N3_1["Grad-CAM enabled<br/>one forward + class gradient"]
+    N4_0["Predicted label / confidence<br/>both class probabilities"]
+    N5_0["Optional unique output directory<br/>original / heatmap / overlay"]
+    N6_0["visualization.png + prediction.json<br/>--show uses Windows PNG viewer"]
+    N0_0 --> N1_0
+    N1_0 --> N2_0
+    N2_0 --> N3_0
+    N2_0 --> N3_1
+    N3_0 --> N4_0
+    N3_1 --> N4_0
+    N3_1 --> N5_0
+    N5_0 --> N6_0

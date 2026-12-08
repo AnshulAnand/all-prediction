@@ -1,0 +1,33 @@
+{
+  "predicted_class": "Benign",
+  "predicted_label": 0,
+  "confidence": 0.5865923166275024,
+  "probabilities": {
+    "Benign": 0.5865923166275024,
+    "ALL": 0.41340765357017517
+  },
+  "gradcam": {
+    "target_layer": "features.8",
+    "activation_shape": [
+      1,
+      1280,
+      7,
+      7
+    ],
+    "zero_heatmap": false,
+    "heatmap_min": 0.0,
+    "heatmap_max": 1.0,
+    "explained_class": "Benign",
+    "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-153.jpg",
+    "ground_truth": "ALL",
+    "files": {
+      "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\gradcam\\report_examples\\report_examples_20261208T145927_t7prpo9u\\false_negative\\WBC-Malignant-Pre-153_20261208T145929_7mdmdvtm\\original.png",
+      "heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\gradcam\\report_examples\\report_examples_20261208T145927_t7prpo9u\\false_negative\\WBC-Malignant-Pre-153_20261208T145929_7mdmdvtm\\heatmap.png",
+      "overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\gradcam\\report_examples\\report_examples_20261208T145927_t7prpo9u\\false_negative\\WBC-Malignant-Pre-153_20261208T145929_7mdmdvtm\\overlay.png",
+      "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\gradcam\\report_examples\\report_examples_20261208T145927_t7prpo9u\\false_negative\\WBC-Malignant-Pre-153_20261208T145929_7mdmdvtm\\visualization.png",
+      "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\gradcam\\report_examples\\report_examples_20261208T145927_t7prpo9u\\false_negative\\WBC-Malignant-Pre-153_20261208T145929_7mdmdvtm\\prediction.json"
+    },
+    "heatmap_png": "inferno RGB encoding; quantitative float map is returned by infer_image",
+    "limitation": "Model attribution only; not validated cell localization. Confidence is an uncalibrated softmax score."
+  }
+}

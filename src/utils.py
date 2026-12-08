@@ -32,14 +32,14 @@ def load_checkpoint(path: Path, device: torch.device) -> dict[str, Any]:
     return torch.load(path, map_location=device, weights_only=False)
 
 
-def plot_history(history: list[dict], output_dir: Path) -> None:
+def plot_history(history: list[dict], output_dir: Path, model_name: str = "EfficientNet-B0") -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     for metric in ("loss", "accuracy"):
         fig, ax = plt.subplots(figsize=(7, 4.5))
         epochs = [row["epoch"] for row in history]
         ax.plot(epochs, [row[f"train_{metric}"] for row in history], marker="o", label="Train")
         ax.plot(epochs, [row[f"val_{metric}"] for row in history], marker="o", label="Validation")
-        ax.set(xlabel="Epoch", ylabel=metric.capitalize(), title=f"EfficientNet-B0 {metric}")
+        ax.set(xlabel="Epoch", ylabel=metric.capitalize(), title=f"{model_name} {metric}")
         ax.grid(alpha=0.25)
         ax.legend()
         fig.tight_layout()
