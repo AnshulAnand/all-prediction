@@ -1,0 +1,2697 @@
+{
+  "schema_version": 2,
+  "project": {
+    "title": "Deep Learning-Based Detection of Acute Lymphoblastic Leukemia from Microscopic Blood Smear Images",
+    "scope": "Original three-phase binary mini-project plus hierarchical dataset subtype extension",
+    "student_name": null,
+    "institution": null
+  },
+  "dataset": {
+    "subset": "Original",
+    "root": "C:\\Users\\anand\\Downloads\\archive\\Original",
+    "total_images": 3256,
+    "source_counts": {
+      "Benign": 504,
+      "Early": 985,
+      "Pre": 963,
+      "Pro": 804
+    },
+    "binary_counts": {
+      "Benign": 504,
+      "ALL": 2752
+    },
+    "binary_percentages": {
+      "Benign": 15.47911547911548,
+      "ALL": 84.52088452088452
+    },
+    "binary_mapping": {
+      "Benign": 0,
+      "Early": 1,
+      "Pre": 1,
+      "Pro": 1
+    },
+    "subtype_mapping": {
+      "Early": 0,
+      "Pre": 1,
+      "Pro": 2
+    },
+    "final_mapping": {
+      "Benign": 0,
+      "Early": 1,
+      "Pre": 2,
+      "Pro": 3
+    },
+    "patient_ids": null,
+    "local_archive_version": null,
+    "license_verified": null
+  },
+  "split": {
+    "seed": 42,
+    "nominal_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "method": "source-stratified image-level; reused without regeneration",
+    "sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+    "by_source": {
+      "test": {
+        "Benign": 75,
+        "Early": 148,
+        "Pre": 145,
+        "Pro": 121
+      },
+      "train": {
+        "Benign": 353,
+        "Early": 689,
+        "Pre": 674,
+        "Pro": 563
+      },
+      "val": {
+        "Benign": 76,
+        "Early": 148,
+        "Pre": 144,
+        "Pro": 120
+      }
+    },
+    "subtype_counts": {
+      "train": 1926,
+      "val": 412,
+      "test": 414
+    }
+  },
+  "preprocessing": {
+    "image_size": 224,
+    "rgb": true,
+    "resize": "bilinear_antialias",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augmentation": {
+    "training_only": true,
+    "initial_resize": [
+      240,
+      240
+    ],
+    "random_resized_crop": {
+      "size": [
+        224,
+        224
+      ],
+      "scale": [
+        0.9,
+        1.0
+      ],
+      "aspect_ratio": [
+        0.75,
+        1.3333333333333333
+      ]
+    },
+    "horizontal_flip_probability": 0.5,
+    "rotation_degrees": [
+      -10,
+      10
+    ],
+    "rotation_interpolation": "nearest",
+    "rotation_fill": 0
+  },
+  "historical_binary_experiments": {
+    "EfficientNet-B0": {
+      "metrics": {
+        "accuracy": 0.9856850715746421,
+        "precision": 0.9856801909307876,
+        "recall": 0.9975845410628019,
+        "f1": 0.9915966386554622,
+        "true_negative": 69,
+        "false_positive": 6,
+        "false_negative": 1,
+        "true_positive": 413,
+        "confusion_matrix": [
+          [
+            69,
+            6
+          ],
+          [
+            1,
+            413
+          ]
+        ],
+        "positive_class": "ALL",
+        "test_images": 489,
+        "checkpoint_epoch": 3,
+        "split_method": "stratified_image_level",
+        "seed": 42,
+        "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+        "specificity": 0.92,
+        "balanced_accuracy": 0.9587922705314009,
+        "false_positive_rate": 0.08,
+        "false_negative_rate": 0.0024154589371980675
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.24439365101284288,
+          "train_accuracy": 0.9047827994734533,
+          "val_loss": 0.14155495276705163,
+          "val_accuracy": 0.9590163934426229,
+          "seconds": 68.47649059999094
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.14823602319267196,
+          "train_accuracy": 0.9508556384379113,
+          "val_loss": 0.10636574365809316,
+          "val_accuracy": 0.9651639344262295,
+          "seconds": 65.78270749999501
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.10763208828980905,
+          "train_accuracy": 0.9644580956559895,
+          "val_loss": 0.08200579177832505,
+          "val_accuracy": 0.9836065573770492,
+          "seconds": 67.09070689999498
+        }
+      ],
+      "hyperparameters": {
+        "seed": 42,
+        "batch_size": 16,
+        "learning_rate": 0.001,
+        "loss": "unweighted CrossEntropyLoss",
+        "optimizer": "AdamW",
+        "optimizer_checkpoint_settings": {
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        },
+        "epochs_completed": 3,
+        "num_workers": 0,
+        "patience": 4,
+        "checkpoint_selection": "lowest validation loss; test data not used for selection"
+      },
+      "checkpoint": {
+        "source_path": "models\\best_efficientnet_b0.pth",
+        "sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+        "bytes": 16361415,
+        "epoch": 3,
+        "validation": {
+          "loss": 0.08200579177832505,
+          "accuracy": 0.9836065573770492
+        }
+      },
+      "total_parameters": 4010110,
+      "trainable_parameters": 2562,
+      "epoch_train_validation_seconds": 201.34990499998094,
+      "fit_wall_seconds": null,
+      "historical_environment": {
+        "device": null,
+        "platform": null,
+        "processor": null,
+        "python": null,
+        "torch": null,
+        "torch_threads": null,
+        "started_utc": null
+      },
+      "historical_device_evidence": "CPU in saved executed notebook",
+      "prediction_evidence": "source_data/efficientnet_test_predictions.csv",
+      "false_negative_images": [
+        "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-153.jpg"
+      ],
+      "architecture": {
+        "constructor": "torchvision.models.efficientnet_b0",
+        "pretraining": "IMAGENET1K_V1",
+        "features_parameters_frozen": true,
+        "batchnorm_statistics_separately_frozen": false,
+        "final_features": [
+          1280,
+          7,
+          7
+        ],
+        "pooling": "AdaptiveAvgPool2d(1)",
+        "head": "Dropout(0.2) then Linear(1280,2)",
+        "source": "src/model.py:create_efficientnet_b0; torchvision 0.29"
+      }
+    },
+    "Custom CNN": {
+      "metrics": {
+        "accuracy": 0.8997955010224948,
+        "precision": 0.89587852494577,
+        "recall": 0.9975845410628019,
+        "f1": 0.944,
+        "true_negative": 27,
+        "false_positive": 48,
+        "false_negative": 1,
+        "true_positive": 413,
+        "confusion_matrix": [
+          [
+            27,
+            48
+          ],
+          [
+            1,
+            413
+          ]
+        ],
+        "positive_class": "ALL",
+        "test_images": 489,
+        "specificity": 0.36,
+        "balanced_accuracy": 0.6787922705314009,
+        "model": "Custom CNN",
+        "checkpoint_epoch": 3,
+        "checkpoint_size_bytes": 296371,
+        "checkpoint_sha256": "2d17336a6ef6b0e5d1f3b096c317d49f3a9b5c8fb57c300ba9066d2924a0aa45",
+        "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+        "device": "cpu",
+        "seed": 42,
+        "split_method": "stratified_image_level",
+        "limitation": "Patient IDs unavailable; same-patient images may occur across splits.",
+        "total_parameters": 23714,
+        "trainable_parameters": 23714,
+        "false_positive_rate": 0.64,
+        "false_negative_rate": 0.0024154589371980675
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.42492773741836765,
+          "train_accuracy": 0.8451075032909171,
+          "val_loss": 0.41471668870234096,
+          "val_accuracy": 0.8442622950819673,
+          "seconds": 32.41158999991603
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.403688120692903,
+          "train_accuracy": 0.8451075032909171,
+          "val_loss": 0.3915283069258831,
+          "val_accuracy": 0.8442622950819673,
+          "seconds": 29.67787000001408
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.3315753961875283,
+          "train_accuracy": 0.8810881965774463,
+          "val_loss": 0.28813420175040355,
+          "val_accuracy": 0.889344262295082,
+          "seconds": 29.738716299878433
+        }
+      ],
+      "hyperparameters": {
+        "seed": 42,
+        "batch_size": 16,
+        "learning_rate": 0.001,
+        "loss": "unweighted CrossEntropyLoss",
+        "optimizer": "AdamW",
+        "optimizer_checkpoint_settings": {
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true
+        },
+        "epochs_completed": 3,
+        "num_workers": 0,
+        "patience": 4,
+        "checkpoint_selection": "lowest validation loss; test data not used for selection"
+      },
+      "checkpoint": {
+        "source_path": "outputs\\custom_cnn\\best_custom_cnn.pth",
+        "sha256": "2d17336a6ef6b0e5d1f3b096c317d49f3a9b5c8fb57c300ba9066d2924a0aa45",
+        "bytes": 296371,
+        "epoch": 3,
+        "validation": {
+          "loss": 0.28813420175040355,
+          "accuracy": 0.889344262295082
+        }
+      },
+      "total_parameters": 23714,
+      "trainable_parameters": 23714,
+      "epoch_train_validation_seconds": 91.82817629980855,
+      "fit_wall_seconds": 91.84050090005621,
+      "historical_environment": {
+        "device": "cpu",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "python": "3.13.2",
+        "torch": "2.14.0+cpu",
+        "torch_threads": 6,
+        "started_utc": "2026-12-08T12:27:20.712021+00:00"
+      },
+      "historical_device_evidence": "CPU in saved training metadata",
+      "prediction_evidence": "source_data/custom_cnn_test_predictions.csv",
+      "false_negative_images": [
+        "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-414.jpg"
+      ],
+      "architecture": {
+        "constructor": "src.model.CustomCNN",
+        "pretraining": null,
+        "blocks": [
+          {
+            "in_channels": 3,
+            "out_channels": 16,
+            "kernel": 3,
+            "stride": 1,
+            "padding": 1,
+            "bias": true,
+            "activation": "ReLU",
+            "maxpool_kernel_stride": 2
+          },
+          {
+            "in_channels": 16,
+            "out_channels": 32,
+            "kernel": 3,
+            "stride": 1,
+            "padding": 1,
+            "bias": true,
+            "activation": "ReLU",
+            "maxpool_kernel_stride": 2
+          },
+          {
+            "in_channels": 32,
+            "out_channels": 64,
+            "kernel": 3,
+            "stride": 1,
+            "padding": 1,
+            "bias": true,
+            "activation": "ReLU",
+            "maxpool_kernel_stride": 2
+          }
+        ],
+        "pooling": "AdaptiveAvgPool2d(1)",
+        "head": "Linear(64,2)",
+        "batchnorm": false,
+        "dropout": false
+      }
+    }
+  },
+  "historical_majority_baseline": {
+    "full_dataset_accuracy": 0.8452088452088452,
+    "test_accuracy": 0.8466257668711656,
+    "test_confusion_matrix": [
+      [
+        0,
+        75
+      ],
+      [
+        0,
+        414
+      ]
+    ],
+    "test_specificity": 0.0,
+    "test_all_recall": 1.0,
+    "test_balanced_accuracy": 0.5,
+    "test_precision": 0.8466257668711656,
+    "test_f1": 0.9169435215946844,
+    "source": "Derived analytically from actual test support; not a trained model"
+  },
+  "subtype_architecture": {
+    "model": "EfficientNet-B0",
+    "pretraining": "ImageNet IMAGENET1K_V1",
+    "head": "Dropout(0.2), Linear(1280,3)",
+    "activation_shape": [
+      1,
+      1280,
+      7,
+      7
+    ]
+  },
+  "protocol": {
+    "schema_version": 2,
+    "task_id": "all_subtype",
+    "class_names": [
+      "Early",
+      "Pre",
+      "Pro"
+    ],
+    "seed": 42,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "loss": "unweighted CrossEntropyLoss",
+    "initial_epochs": 3,
+    "protocol": "bounded",
+    "head_max_epochs": 10,
+    "fine_tune_max_epochs": 5,
+    "head_patience": 3,
+    "fine_tune_patience": 2,
+    "min_delta": 0.0001,
+    "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+    "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+    "preprocessing": {
+      "image_size": 224,
+      "rgb": true,
+      "resize": "bilinear_antialias",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "pretraining": "IMAGENET1K_V1",
+    "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+    "num_workers": 0,
+    "image_size": 224
+  },
+  "histories": [
+    {
+      "schema_version": 2,
+      "task_id": "all_subtype",
+      "class_names": [
+        "Early",
+        "Pre",
+        "Pro"
+      ],
+      "seed": 42,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "optimizer": "AdamW",
+      "loss": "unweighted CrossEntropyLoss",
+      "initial_epochs": 3,
+      "protocol": "bounded",
+      "head_max_epochs": 10,
+      "fine_tune_max_epochs": 5,
+      "head_patience": 3,
+      "fine_tune_patience": 2,
+      "min_delta": 0.0001,
+      "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+      "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+      "preprocessing": {
+        "image_size": 224,
+        "rgb": true,
+        "resize": "bilinear_antialias",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "pretraining": "IMAGENET1K_V1",
+      "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+      "num_workers": 0,
+      "image_size": 224,
+      "phase": "head_initial",
+      "requested_epochs": 3,
+      "parent_checkpoint": null,
+      "parent_sha256": null,
+      "device": "cpu",
+      "environment": {
+        "python": "3.13.2",
+        "torch": "2.14.0+cpu",
+        "torchvision": "0.29.0+cpu",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "torch_threads": 6,
+        "cuda_available": false
+      },
+      "started_utc": "2026-12-10T10:45:42.406553+00:00",
+      "total_parameters": 4011391,
+      "trainable_parameters": 3843,
+      "fit_wall_seconds": 152.93331400002353,
+      "training_seconds": 152.76691560004838,
+      "completed_epochs": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.443033659468992,
+          "train_accuracy": 0.885773624091381,
+          "val_loss": 0.2711770407204489,
+          "val_accuracy": 0.9830097087378641,
+          "seconds": 51.373273300006986
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.19128103060638174,
+          "train_accuracy": 0.9631360332294912,
+          "val_loss": 0.18203932466437517,
+          "val_accuracy": 0.9805825242718447,
+          "seconds": 51.192641200032085
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.1372123532237046,
+          "train_accuracy": 0.9698857736240913,
+          "val_loss": 0.13899778133457147,
+          "val_accuracy": 0.9854368932038835,
+          "seconds": 50.20100110000931
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "task_id": "all_subtype",
+      "class_names": [
+        "Early",
+        "Pre",
+        "Pro"
+      ],
+      "seed": 42,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "optimizer": "AdamW",
+      "loss": "unweighted CrossEntropyLoss",
+      "initial_epochs": 3,
+      "protocol": "bounded",
+      "head_max_epochs": 10,
+      "fine_tune_max_epochs": 5,
+      "head_patience": 3,
+      "fine_tune_patience": 2,
+      "min_delta": 0.0001,
+      "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+      "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+      "preprocessing": {
+        "image_size": 224,
+        "rgb": true,
+        "resize": "bilinear_antialias",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "pretraining": "IMAGENET1K_V1",
+      "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+      "num_workers": 0,
+      "image_size": 224,
+      "phase": "head_continuation",
+      "requested_epochs": 7,
+      "parent_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_initial\\last.pth",
+      "parent_sha256": "6d8459975acf3819d08e2d4f6c7148e79fbf320f5d4ee5193f989151d6533c54",
+      "device": "cpu",
+      "environment": {
+        "python": "3.13.2",
+        "torch": "2.14.0+cpu",
+        "torchvision": "0.29.0+cpu",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "torch_threads": 6,
+        "cuda_available": false
+      },
+      "started_utc": "2026-12-10T10:49:40.197617+00:00",
+      "total_parameters": 4011391,
+      "trainable_parameters": 3843,
+      "fit_wall_seconds": 370.29721709992737,
+      "training_seconds": 369.83740489999764,
+      "completed_epochs": 7,
+      "history": [
+        {
+          "epoch": 4,
+          "train_loss": 0.11150039331687697,
+          "train_accuracy": 0.9719626168224299,
+          "val_loss": 0.10988441890883215,
+          "val_accuracy": 0.9854368932038835,
+          "seconds": 50.409009400056675
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.09992828331539565,
+          "train_accuracy": 0.9730010384215991,
+          "val_loss": 0.09678740502850523,
+          "val_accuracy": 0.9854368932038835,
+          "seconds": 52.71595220011659
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.08518100351865016,
+          "train_accuracy": 0.9797507788161994,
+          "val_loss": 0.084547963101887,
+          "val_accuracy": 0.9878640776699029,
+          "seconds": 57.05265900003724
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.09835262408601904,
+          "train_accuracy": 0.9683281412253375,
+          "val_loss": 0.0796397667993041,
+          "val_accuracy": 0.9878640776699029,
+          "seconds": 55.452101999893785
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.0964151352976651,
+          "train_accuracy": 0.9719626168224299,
+          "val_loss": 0.05956328407074641,
+          "val_accuracy": 0.9927184466019418,
+          "seconds": 52.13114310009405
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.07859698619968175,
+          "train_accuracy": 0.9766355140186916,
+          "val_loss": 0.053789797121459995,
+          "val_accuracy": 0.9975728155339806,
+          "seconds": 50.15062329987995
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.08169501958954557,
+          "train_accuracy": 0.9761163032191069,
+          "val_loss": 0.053438049569291976,
+          "val_accuracy": 0.9927184466019418,
+          "seconds": 51.925915899919346
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "task_id": "all_subtype",
+      "class_names": [
+        "Early",
+        "Pre",
+        "Pro"
+      ],
+      "seed": 42,
+      "batch_size": 16,
+      "learning_rate": 1e-05,
+      "weight_decay": 0.01,
+      "optimizer": "AdamW",
+      "loss": "unweighted CrossEntropyLoss",
+      "initial_epochs": 3,
+      "protocol": "bounded",
+      "head_max_epochs": 10,
+      "fine_tune_max_epochs": 5,
+      "head_patience": 3,
+      "fine_tune_patience": 2,
+      "min_delta": 0.0001,
+      "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+      "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+      "preprocessing": {
+        "image_size": 224,
+        "rgb": true,
+        "resize": "bilinear_antialias",
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "pretraining": "IMAGENET1K_V1",
+      "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+      "num_workers": 0,
+      "image_size": 224,
+      "phase": "fine_tune",
+      "requested_epochs": 5,
+      "parent_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_continuation\\best_subtype.pth",
+      "parent_sha256": "f6d44fa1350ffebfac817865ef431d09fa2b9f0a6eaabeaf4b7824fe6ef39f9d",
+      "device": "cpu",
+      "environment": {
+        "python": "3.13.2",
+        "torch": "2.14.0+cpu",
+        "torchvision": "0.29.0+cpu",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "torch_threads": 6,
+        "cuda_available": false
+      },
+      "started_utc": "2026-12-10T10:55:50.876215+00:00",
+      "total_parameters": 4011391,
+      "trainable_parameters": 1133235,
+      "fit_wall_seconds": 265.9475716999732,
+      "training_seconds": 265.64359460026026,
+      "completed_epochs": 5,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.07551431795146978,
+          "train_accuracy": 0.9787123572170301,
+          "val_loss": 0.036160425726071144,
+          "val_accuracy": 0.9975728155339806,
+          "seconds": 53.03705499996431
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.06605243768111677,
+          "train_accuracy": 0.9787123572170301,
+          "val_loss": 0.040874934420712945,
+          "val_accuracy": 0.9927184466019418,
+          "seconds": 52.92327359993942
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.05663778755895074,
+          "train_accuracy": 0.9833852544132918,
+          "val_loss": 0.035623992675716434,
+          "val_accuracy": 0.9975728155339806,
+          "seconds": 53.78825590014458
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.055119287392834386,
+          "train_accuracy": 0.9849428868120457,
+          "val_loss": 0.030862468086834093,
+          "val_accuracy": 0.9927184466019418,
+          "seconds": 52.68912190012634
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.05047351328379485,
+          "train_accuracy": 0.9839044652128764,
+          "val_loss": 0.03642027897452845,
+          "val_accuracy": 0.9927184466019418,
+          "seconds": 53.20588820008561
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "schema_version": 2,
+    "task_id": "all_subtype",
+    "class_names": [
+      "Early",
+      "Pre",
+      "Pro"
+    ],
+    "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+    "protocol": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\protocol.json",
+    "selected": {
+      "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\fine_tune\\best_subtype.pth",
+      "checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+      "checkpoint_size_bytes": 25424119,
+      "epoch": 4,
+      "phase": "fine_tune",
+      "validation": {
+        "loss": 0.030862468086834093,
+        "accuracy": 0.9927184466019418
+      }
+    },
+    "candidates": [
+      {
+        "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_initial\\best_subtype.pth",
+        "checkpoint_sha256": "1e2deffcf1fea87b97e0d5541a81647dba1b92ddbe329de9be5205d5b3fab4b4",
+        "checkpoint_size_bytes": 16375463,
+        "epoch": 3,
+        "phase": "head_initial",
+        "validation": {
+          "loss": 0.13899778133457147,
+          "accuracy": 0.9854368932038835
+        }
+      },
+      {
+        "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_continuation\\best_subtype.pth",
+        "checkpoint_sha256": "f6d44fa1350ffebfac817865ef431d09fa2b9f0a6eaabeaf4b7824fe6ef39f9d",
+        "checkpoint_size_bytes": 16375719,
+        "epoch": 10,
+        "phase": "head_continuation",
+        "validation": {
+          "loss": 0.053438049569291976,
+          "accuracy": 0.9927184466019418
+        }
+      },
+      {
+        "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\fine_tune\\best_subtype.pth",
+        "checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+        "checkpoint_size_bytes": 25424119,
+        "epoch": 4,
+        "phase": "fine_tune",
+        "validation": {
+          "loss": 0.030862468086834093,
+          "accuracy": 0.9927184466019418
+        }
+      }
+    ],
+    "selection_policy": "strict minimum validation loss; ties earlier phase/epoch",
+    "frozen_before_test_evaluation": true,
+    "created_utc": "2026-12-10T11:00:17.209158+00:00"
+  },
+  "subtype_metrics": {
+    "schema_version": 2,
+    "class_names": [
+      "Early",
+      "Pre",
+      "Pro"
+    ],
+    "test_images": 414,
+    "accuracy": 0.9927536231884058,
+    "balanced_accuracy": 0.9931966449207829,
+    "per_class": {
+      "Early": {
+        "precision": 0.9931972789115646,
+        "recall": 0.9864864864864865,
+        "f1-score": 0.9898305084745763,
+        "support": 148
+      },
+      "Pre": {
+        "precision": 0.9863013698630136,
+        "recall": 0.993103448275862,
+        "f1-score": 0.9896907216494846,
+        "support": 145
+      },
+      "Pro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 121
+      }
+    },
+    "macro": {
+      "precision": 0.9931662162581928,
+      "recall": 0.9931966449207829,
+      "f1-score": 0.9931737433746869,
+      "support": 414.0
+    },
+    "weighted": {
+      "precision": 0.9927702799735473,
+      "recall": 0.9927536231884058,
+      "f1-score": 0.9927537920130738,
+      "support": 414.0
+    },
+    "confusion_matrix": [
+      [
+        146,
+        2,
+        0
+      ],
+      [
+        1,
+        144,
+        0
+      ],
+      [
+        0,
+        0,
+        121
+      ]
+    ],
+    "classification_report": {
+      "Early": {
+        "precision": 0.9931972789115646,
+        "recall": 0.9864864864864865,
+        "f1-score": 0.9898305084745763,
+        "support": 148.0
+      },
+      "Pre": {
+        "precision": 0.9863013698630136,
+        "recall": 0.993103448275862,
+        "f1-score": 0.9896907216494846,
+        "support": 145.0
+      },
+      "Pro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 121.0
+      },
+      "accuracy": 0.9927536231884058,
+      "macro avg": {
+        "precision": 0.9931662162581928,
+        "recall": 0.9931966449207829,
+        "f1-score": 0.9931737433746869,
+        "support": 414.0
+      },
+      "weighted avg": {
+        "precision": 0.9927702799735473,
+        "recall": 0.9927536231884058,
+        "f1-score": 0.9927537920130738,
+        "support": 414.0
+      }
+    },
+    "zero_division": 0,
+    "balanced_accuracy_definition": "mean recall of classes with nonzero actual support",
+    "no_predicted_samples": [],
+    "task_id": "all_subtype",
+    "selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+    "selection_sha256": "3aa7e0c96b3c52c8e9a82b13e9402333b5daa3023dc782eabfc21e2ded5a5e3d",
+    "checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+    "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+    "device": "cpu",
+    "denominator": "all ground-truth ALL test images, independent of Stage 1",
+    "evaluation_dir": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97",
+    "total_parameters": 4011391,
+    "trainable_parameters": 1133235,
+    "inference_requires_grad_parameters": 3843
+  },
+  "hierarchical_metrics": {
+    "schema_version": 2,
+    "class_names": [
+      "Benign",
+      "Early",
+      "Pre",
+      "Pro"
+    ],
+    "test_images": 489,
+    "accuracy": 0.9795501022494888,
+    "balanced_accuracy": 0.9731733457595526,
+    "per_class": {
+      "Benign": {
+        "precision": 0.9857142857142858,
+        "recall": 0.92,
+        "f1-score": 0.9517241379310345,
+        "support": 75
+      },
+      "Early": {
+        "precision": 0.9668874172185431,
+        "recall": 0.9864864864864865,
+        "f1-score": 0.9765886287625418,
+        "support": 148
+      },
+      "Pre": {
+        "precision": 0.9727891156462585,
+        "recall": 0.9862068965517241,
+        "f1-score": 0.9794520547945206,
+        "support": 145
+      },
+      "Pro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 121
+      }
+    },
+    "macro": {
+      "precision": 0.9813477046447718,
+      "recall": 0.9731733457595526,
+      "f1-score": 0.9769412053720242,
+      "support": 489.0
+    },
+    "weighted": {
+      "precision": 0.9797184681914586,
+      "recall": 0.9795501022494888,
+      "f1-score": 0.979417127498751,
+      "support": 489.0
+    },
+    "confusion_matrix": [
+      [
+        69,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        146,
+        2,
+        0
+      ],
+      [
+        1,
+        1,
+        143,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        121
+      ]
+    ],
+    "classification_report": {
+      "Benign": {
+        "precision": 0.9857142857142858,
+        "recall": 0.92,
+        "f1-score": 0.9517241379310345,
+        "support": 75.0
+      },
+      "Early": {
+        "precision": 0.9668874172185431,
+        "recall": 0.9864864864864865,
+        "f1-score": 0.9765886287625418,
+        "support": 148.0
+      },
+      "Pre": {
+        "precision": 0.9727891156462585,
+        "recall": 0.9862068965517241,
+        "f1-score": 0.9794520547945206,
+        "support": 145.0
+      },
+      "Pro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 121.0
+      },
+      "accuracy": 0.9795501022494888,
+      "macro avg": {
+        "precision": 0.9813477046447718,
+        "recall": 0.9731733457595526,
+        "f1-score": 0.9769412053720242,
+        "support": 489.0
+      },
+      "weighted avg": {
+        "precision": 0.9797184681914586,
+        "recall": 0.9795501022494888,
+        "f1-score": 0.979417127498751,
+        "support": 489.0
+      }
+    },
+    "zero_division": 0,
+    "balanced_accuracy_definition": "mean recall of classes with nonzero actual support",
+    "no_predicted_samples": [],
+    "task_id": "hard_hierarchy",
+    "decision_policy": "hard_hierarchy",
+    "evaluation_dir": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7",
+    "selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+    "selection_sha256": "3aa7e0c96b3c52c8e9a82b13e9402333b5daa3023dc782eabfc21e2ded5a5e3d",
+    "binary_checkpoint_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+    "subtype_checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+    "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+    "device": "cpu",
+    "stage2_invocations": 419,
+    "error_propagation": {
+      "stage1_false_positive": 6,
+      "stage1_false_negative": 1,
+      "stage2_subtype_error": 3,
+      "correct": 479
+    },
+    "binary_metrics": {
+      "accuracy": 0.9856850715746421,
+      "precision": 0.9856801909307876,
+      "recall": 0.9975845410628019,
+      "f1": 0.9915966386554622,
+      "true_negative": 69,
+      "false_positive": 6,
+      "false_negative": 1,
+      "true_positive": 413,
+      "confusion_matrix": [
+        [
+          69,
+          6
+        ],
+        [
+          1,
+          413
+        ]
+      ],
+      "positive_class": "ALL",
+      "test_images": 489
+    },
+    "score_semantics": "hard gate is primary; final_class_score is an uncalibrated product for subtype outputs"
+  },
+  "majority_baselines_derived": {
+    "subtype_test_early": 0.357487922705314,
+    "hierarchy_test_early": 0.30265848670756645
+  },
+  "recorded_training_seconds": 788.2479151003063,
+  "combined_hierarchy_parameters_derived": 8021501,
+  "reproducibility": {
+    "executed_commands": [
+      ".venv\\Scripts\\python.exe -B main.py train-subtype --run-dir outputs/subtype/experiment_20261210 --protocol bounded --epochs 3 --stop-after initial",
+      ".venv\\Scripts\\python.exe -B main.py train-subtype --run-dir outputs/subtype/experiment_20261210 --protocol bounded --epochs 3 --resume --stop-after selection",
+      ".venv\\Scripts\\python.exe -B main.py evaluate-subtype --selection outputs/subtype/experiment_20261210/selection.json",
+      ".venv\\Scripts\\python.exe -B main.py evaluate-hierarchy --selection outputs/subtype/experiment_20261210/selection.json",
+      ".venv\\Scripts\\python.exe -B main.py hierarchy-examples --evaluation-dir outputs/hierarchical/evaluation_20261210T110111_fd292ae7",
+      ".venv\\Scripts\\python.exe -B scripts/audit_hierarchical.py --subtype-dir outputs/subtype/experiment_20261210/evaluations/subtype_20261210T110049_2afecd97 --hierarchy-dir outputs/hierarchical/evaluation_20261210T110111_fd292ae7",
+      ".venv\\Scripts\\python.exe -B scripts/smoke_hierarchical_cli.py",
+      ".venv\\Scripts\\python.exe -B scripts/build_hierarchical_assets.py --subtype-dir outputs/subtype/experiment_20261210/evaluations/subtype_20261210T110049_2afecd97 --hierarchy-dir outputs/hierarchical/evaluation_20261210T110111_fd292ae7"
+    ],
+    "additional_actual_prediction_commands": "cli_smoke.json",
+    "training_console_note": "Continuation printed epoch/additional_epochs; history correctly records epochs4?10.",
+    "notebook_execution": {
+      "command": ".venv\\Scripts\\python.exe -X utf8 -B -",
+      "client": "nbclient.NotebookClient",
+      "kernel_argv": [
+        "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ipykernel_launcher",
+        "-f",
+        "{connection_file}"
+      ],
+      "notebook": "notebooks/03_hierarchical_classification.ipynb",
+      "executed_code_cells": 8,
+      "saved_errors": 0,
+      "experiment_calls": false
+    }
+  },
+  "gradcam": {
+    "target_layer": "features.8",
+    "score": "raw model-specific class logit",
+    "input_requires_grad": true,
+    "model_mode": "eval",
+    "hook_cleanup": "finally",
+    "colormap": "inferno",
+    "overlay_alpha": 0.4,
+    "examples": [
+      {
+        "case": "correct_benign",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-014.jpg",
+        "actual_class": "Benign",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "Benign",
+          "predicted_label": 0,
+          "confidence": 0.9698814153671265,
+          "logits": [
+            1.7646993398666382,
+            -1.707331895828247
+          ],
+          "probabilities": {
+            "Benign": 0.9698814153671265,
+            "ALL": 0.03011859394609928
+          },
+          "explained_class": "Benign",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9965323805809021
+          }
+        },
+        "subtype": {
+          "executed": false,
+          "predicted_label": null,
+          "predicted_class": null,
+          "logits": null,
+          "conditional_confidence": null,
+          "conditional_probabilities": null,
+          "skipped_reason": "Stage 1 predicted Benign",
+          "explained_class": null,
+          "gradcam": null
+        },
+        "final": {
+          "predicted_class": "Benign",
+          "predicted_label": 0
+        },
+        "combined_scores": null,
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": null,
+          "subtype_sha256": null
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-014.jpg",
+        "ground_truth": "Benign",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_benign\\WBC-Benign-014_20261210T110224_e4a32b95\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_benign\\WBC-Benign-014_20261210T110224_e4a32b95\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_benign\\WBC-Benign-014_20261210T110224_e4a32b95\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_benign\\WBC-Benign-014_20261210T110224_e4a32b95\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_benign\\WBC-Benign-014_20261210T110224_e4a32b95\\binary_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_correct_benign.png"
+      },
+      {
+        "case": "correct_early",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Early\\WBC-Malignant-Early-009.jpg",
+        "actual_class": "Early",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "ALL",
+          "predicted_label": 1,
+          "confidence": 0.9994250535964966,
+          "logits": [
+            -3.5725016593933105,
+            3.888035535812378
+          ],
+          "probabilities": {
+            "Benign": 0.000575016369111836,
+            "ALL": 0.9994250535964966
+          },
+          "explained_class": "ALL",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 4.39710020145867e-05,
+            "heatmap_max": 0.9969846606254578
+          }
+        },
+        "subtype": {
+          "executed": true,
+          "predicted_label": 0,
+          "predicted_class": "Early",
+          "logits": [
+            0.3071359694004059,
+            -0.3255346715450287,
+            -2.143296241760254
+          ],
+          "conditional_confidence": 0.618265688419342,
+          "conditional_probabilities": {
+            "Early": 0.618265688419342,
+            "Pre": 0.3284049928188324,
+            "Pro": 0.05332930386066437
+          },
+          "skipped_reason": null,
+          "explained_class": "Early",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9996654391288757
+          }
+        },
+        "final": {
+          "predicted_class": "Early",
+          "predicted_label": 1
+        },
+        "combined_scores": {
+          "Benign": 0.000575016369111836,
+          "Early": 0.6179102187853758,
+          "Pre": 0.32821617754931864,
+          "Pro": 0.05329864236920834
+        },
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+          "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Early\\WBC-Malignant-Early-009.jpg",
+        "ground_truth": "Early",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\binary_overlay.png",
+          "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\subtype_heatmap.png",
+          "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\subtype_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_correct_early.png"
+      },
+      {
+        "case": "correct_pre",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-003.jpg",
+        "actual_class": "Pre",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "ALL",
+          "predicted_label": 1,
+          "confidence": 0.986198365688324,
+          "logits": [
+            -2.176398277282715,
+            2.0926740169525146
+          ],
+          "probabilities": {
+            "Benign": 0.013801606371998787,
+            "ALL": 0.986198365688324
+          },
+          "explained_class": "ALL",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9975848197937012
+          }
+        },
+        "subtype": {
+          "executed": true,
+          "predicted_label": 1,
+          "predicted_class": "Pre",
+          "logits": [
+            -0.4151143729686737,
+            2.2741100788116455,
+            -3.2789788246154785
+          ],
+          "conditional_confidence": 0.9330019950866699,
+          "conditional_probabilities": {
+            "Early": 0.06338218599557877,
+            "Pre": 0.9330019950866699,
+            "Pro": 0.0036158182192593813
+          },
+          "skipped_reason": null,
+          "explained_class": "Pre",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9985524415969849
+          }
+        },
+        "final": {
+          "predicted_class": "Pre",
+          "predicted_label": 2
+        },
+        "combined_scores": {
+          "Benign": 0.013801606371998787,
+          "Early": 0.06250740824259315,
+          "Pre": 0.9201250427384196,
+          "Pro": 0.0035659140184596677
+        },
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+          "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-003.jpg",
+        "ground_truth": "Pre",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\binary_overlay.png",
+          "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\subtype_heatmap.png",
+          "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\subtype_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_correct_pre.png"
+      },
+      {
+        "case": "correct_pro",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pro\\WBC-Malignant-Pro-008.jpg",
+        "actual_class": "Pro",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "ALL",
+          "predicted_label": 1,
+          "confidence": 0.9762433171272278,
+          "logits": [
+            -1.9747796058654785,
+            1.7410681247711182
+          ],
+          "probabilities": {
+            "Benign": 0.023756688460707664,
+            "ALL": 0.9762433171272278
+          },
+          "explained_class": "ALL",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9982994794845581
+          }
+        },
+        "subtype": {
+          "executed": true,
+          "predicted_label": 2,
+          "predicted_class": "Pro",
+          "logits": [
+            -0.5765513181686401,
+            -2.884824514389038,
+            2.0465035438537598
+          ],
+          "conditional_confidence": 0.9260993599891663,
+          "conditional_probabilities": {
+            "Early": 0.06721702218055725,
+            "Pre": 0.00668357964605093,
+            "Pro": 0.9260993599891663
+          },
+          "skipped_reason": null,
+          "explained_class": "Pro",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 1.0
+          }
+        },
+        "final": {
+          "predicted_class": "Pro",
+          "predicted_label": 3
+        },
+        "combined_scores": {
+          "Benign": 0.023756688460707664,
+          "Early": 0.06562016870096166,
+          "Pre": 0.006524799963944783,
+          "Pro": 0.9040983111852263
+        },
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+          "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pro\\WBC-Malignant-Pro-008.jpg",
+        "ground_truth": "Pro",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\binary_overlay.png",
+          "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\subtype_heatmap.png",
+          "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\subtype_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_correct_pro.png"
+      },
+      {
+        "case": "stage1_false_positive",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-059.jpg",
+        "actual_class": "Benign",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "ALL",
+          "predicted_label": 1,
+          "confidence": 0.5840511322021484,
+          "logits": [
+            -0.3458232581615448,
+            -0.006397023797035217
+          ],
+          "probabilities": {
+            "Benign": 0.4159488379955292,
+            "ALL": 0.5840511322021484
+          },
+          "explained_class": "ALL",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9959299564361572
+          }
+        },
+        "subtype": {
+          "executed": true,
+          "predicted_label": 0,
+          "predicted_class": "Early",
+          "logits": [
+            1.3899186849594116,
+            0.78547602891922,
+            -5.363238334655762
+          ],
+          "conditional_confidence": 0.6461843252182007,
+          "conditional_probabilities": {
+            "Early": 0.6461843252182007,
+            "Pre": 0.3530614376068115,
+            "Pro": 0.0007542191306129098
+          },
+          "skipped_reason": null,
+          "explained_class": "Early",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 1.0
+          }
+        },
+        "final": {
+          "predicted_class": "Early",
+          "predicted_label": 1
+        },
+        "combined_scores": {
+          "Benign": 0.4159488379955292,
+          "Early": 0.3774046867549714,
+          "Pre": 0.20620593237117646,
+          "Pro": 0.00044050253716299004
+        },
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+          "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-059.jpg",
+        "ground_truth": "Benign",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\binary_overlay.png",
+          "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\subtype_heatmap.png",
+          "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\subtype_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_stage1_false_positive.png"
+      },
+      {
+        "case": "stage1_false_negative",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-153.jpg",
+        "actual_class": "Pre",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "Benign",
+          "predicted_label": 0,
+          "confidence": 0.5865923166275024,
+          "logits": [
+            0.08361107110977173,
+            -0.2662848234176636
+          ],
+          "probabilities": {
+            "Benign": 0.5865923166275024,
+            "ALL": 0.41340765357017517
+          },
+          "explained_class": "Benign",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 1.0
+          }
+        },
+        "subtype": {
+          "executed": false,
+          "predicted_label": null,
+          "predicted_class": null,
+          "logits": null,
+          "conditional_confidence": null,
+          "conditional_probabilities": null,
+          "skipped_reason": "Stage 1 predicted Benign",
+          "explained_class": null,
+          "gradcam": null
+        },
+        "final": {
+          "predicted_class": "Benign",
+          "predicted_label": 0
+        },
+        "combined_scores": null,
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": null,
+          "subtype_sha256": null
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-153.jpg",
+        "ground_truth": "Pre",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_negative\\WBC-Malignant-Pre-153_20261210T110228_7ec7002c\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_negative\\WBC-Malignant-Pre-153_20261210T110228_7ec7002c\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_negative\\WBC-Malignant-Pre-153_20261210T110228_7ec7002c\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_negative\\WBC-Malignant-Pre-153_20261210T110228_7ec7002c\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_negative\\WBC-Malignant-Pre-153_20261210T110228_7ec7002c\\binary_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_stage1_false_negative.png"
+      },
+      {
+        "case": "subtype_error_early",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Early\\WBC-Malignant-Early-316.jpg",
+        "actual_class": "Early",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "ALL",
+          "predicted_label": 1,
+          "confidence": 0.9969791173934937,
+          "logits": [
+            -2.983325958251953,
+            2.8158650398254395
+          ],
+          "probabilities": {
+            "Benign": 0.0030208516400307417,
+            "ALL": 0.9969791173934937
+          },
+          "explained_class": "ALL",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9938375949859619
+          }
+        },
+        "subtype": {
+          "executed": true,
+          "predicted_label": 1,
+          "predicted_class": "Pre",
+          "logits": [
+            -0.7944930195808411,
+            1.5099833011627197,
+            -3.5309808254241943
+          ],
+          "conditional_confidence": 0.9039314985275269,
+          "conditional_probabilities": {
+            "Early": 0.09022236615419388,
+            "Pre": 0.9039314985275269,
+            "Pro": 0.005846186075359583
+          },
+          "skipped_reason": null,
+          "explained_class": "Pre",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9950161576271057
+          }
+        },
+        "final": {
+          "predicted_class": "Pre",
+          "predicted_label": 2
+        },
+        "combined_scores": {
+          "Benign": 0.0030208516400307417,
+          "Early": 0.08994981497756083,
+          "Pre": 0.9012008275861518,
+          "Pro": 0.0058285254335301295
+        },
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+          "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Early\\WBC-Malignant-Early-316.jpg",
+        "ground_truth": "Early",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\binary_overlay.png",
+          "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\subtype_heatmap.png",
+          "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\subtype_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_subtype_error_early.png"
+      },
+      {
+        "case": "subtype_error_pre",
+        "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-243.jpg",
+        "actual_class": "Pre",
+        "split": "test",
+        "schema_version": 2,
+        "decision_policy": "hard_hierarchy",
+        "binary": {
+          "predicted_class": "ALL",
+          "predicted_label": 1,
+          "confidence": 0.9191893339157104,
+          "logits": [
+            -1.292477011680603,
+            1.1389063596725464
+          ],
+          "probabilities": {
+            "Benign": 0.08081065118312836,
+            "ALL": 0.9191893339157104
+          },
+          "explained_class": "ALL",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9965837597846985
+          }
+        },
+        "subtype": {
+          "executed": true,
+          "predicted_label": 0,
+          "predicted_class": "Early",
+          "logits": [
+            -0.5599297285079956,
+            -0.6777344346046448,
+            -1.0972036123275757
+          ],
+          "conditional_confidence": 0.40433305501937866,
+          "conditional_probabilities": {
+            "Early": 0.40433305501937866,
+            "Pre": 0.35939937829971313,
+            "Pro": 0.23626761138439178
+          },
+          "skipped_reason": null,
+          "explained_class": "Early",
+          "gradcam": {
+            "target_layer": "features.8",
+            "activation_shape": [
+              1,
+              1280,
+              7,
+              7
+            ],
+            "zero_heatmap": false,
+            "heatmap_min": 0.0,
+            "heatmap_max": 0.9863662123680115
+          }
+        },
+        "final": {
+          "predicted_class": "Early",
+          "predicted_label": 1
+        },
+        "combined_scores": {
+          "Benign": 0.08081065118312836,
+          "Early": 0.371658631523367,
+          "Pre": 0.33035607514903376,
+          "Pro": 0.217174668334275
+        },
+        "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+        "model_provenance": {
+          "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+          "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+          "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+          "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+        },
+        "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-243.jpg",
+        "ground_truth": "Pre",
+        "files": {
+          "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\original.png",
+          "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\visualization.png",
+          "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\prediction.json",
+          "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\binary_heatmap.png",
+          "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\binary_overlay.png",
+          "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\subtype_heatmap.png",
+          "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\subtype_overlay.png"
+        },
+        "package_figure": "figures/hierarchical_gradcam_subtype_error_pre.png"
+      }
+    ],
+    "unavailable": [
+      {
+        "case": "subtype_error_pro",
+        "status": "unavailable: no matching measured prediction"
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0+cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "torch_threads": 6,
+    "cuda_available": false
+  },
+  "historical_environment": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "device": "cpu",
+    "cuda_available": false,
+    "torch_threads": 6,
+    "packages": {
+      "torch": "2.14.0+cpu",
+      "torchvision": "0.29.0+cpu",
+      "numpy": "2.5.2",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "Pillow": "12.3.0",
+      "notebook": "7.6.3"
+    }
+  },
+  "artifact_paths": {
+    "selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+    "subtype_evaluation": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97",
+    "hierarchy_evaluation": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7",
+    "original_package": "report_assets.zip"
+  },
+  "limitations": [
+    "Splitting is image-level, not patient-level; patient overlap and optimistic performance cannot be ruled out.",
+    "The same test set was reused from the mini-project; it is not a new independent dataset.",
+    "Class imbalance requires class-specific and balanced metrics alongside accuracy.",
+    "The experiments use one seed and short bounded budgets; neither architecture is shown to achieve its maximum performance.",
+    "Architecture, pretraining and training budgets differ; comparisons are descriptive, not causal or patient-independent significance claims.",
+    "Hard gating propagates Stage 1 errors and prevents subtype analysis of missed ALL images.",
+    "Softmax and product scores are uncalibrated model outputs, not clinical certainty.",
+    "Grad-CAM is model attribution, not validated malignant-cell localization or proof of medically meaningful features.",
+    "No external dataset, patient-separated or clinical validation has been performed.",
+    "Exact local archive version, license and patient membership are unverified; publisher abstract reports 3562 images versus 3256 local Original images.",
+    "Historical binary EfficientNet CPU identity and detailed software versions were not recorded.",
+    "This remains an academic microscopic-image screening prototype, not a clinical diagnostic system."
+  ],
+  "figures": [
+    {
+      "filename": "dataset_class_distribution.png",
+      "title": "Original dataset source-class distribution",
+      "caption": "Historical binary mini-project evidence. Counts are 504 Benign, 985 Early, 963 Pre and 804 Pro. All malignant source categories map to ALL.",
+      "demonstrates": "Historical binary mini-project evidence. Counts are 504 Benign, 985 Early, 963 Pre and 804 Pro. All malignant source categories map to ALL.",
+      "observations": "ALL contributes 2,752 of 3,256 images; this imbalance motivates class-specific metrics.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\dataset_class_distribution.png"
+    },
+    {
+      "filename": "dataset_samples.png",
+      "title": "Representative original microscopic images",
+      "caption": "Historical binary mini-project evidence. One original image from each source folder is shown with its binary mapping.",
+      "demonstrates": "Historical binary mini-project evidence. One original image from each source folder is shown with its binary mapping.",
+      "observations": "Visible stain, background and cell-density variation motivates cautious generalization; these are examples, not localization annotations.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\dataset_samples.png"
+    },
+    {
+      "filename": "efficientnet_accuracy.png",
+      "title": "EfficientNet-B0 recorded accuracy",
+      "caption": "Historical binary mini-project evidence. Training and validation accuracy over the three completed head-training epochs.",
+      "demonstrates": "Historical binary mini-project evidence. Training and validation accuracy over the three completed head-training epochs.",
+      "observations": "Validation accuracy reaches 98.3607%; the selected checkpoint is determined by loss, not this accuracy.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\efficientnet_accuracy.png"
+    },
+    {
+      "filename": "efficientnet_loss.png",
+      "title": "EfficientNet-B0 recorded cross-entropy loss",
+      "caption": "Historical binary mini-project evidence. Training and validation cross-entropy decrease over three epochs.",
+      "demonstrates": "Historical binary mini-project evidence. Training and validation cross-entropy decrease over three epochs.",
+      "observations": "The minimum recorded validation loss is 0.082006 at epoch 3; later epochs were not tested.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\efficientnet_loss.png"
+    },
+    {
+      "filename": "efficientnet_confusion_matrix.png",
+      "title": "EfficientNet-B0 held-out confusion matrix",
+      "caption": "Historical binary mini-project evidence. Actual rows and predicted columns follow Benign, ALL ordering: [[69,6],[1,413]].",
+      "demonstrates": "Historical binary mini-project evidence. Actual rows and predicted columns follow Benign, ALL ordering: [[69,6],[1,413]].",
+      "observations": "One of 414 ALL images is missed, and six of 75 Benign images are flagged.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\efficientnet_confusion_matrix.png"
+    },
+    {
+      "filename": "efficientnet_predictions.png",
+      "title": "EfficientNet-B0 selected held-out predictions",
+      "caption": "Historical binary mini-project evidence. Selected real test predictions include errors first, with dataset labels and uncalibrated model confidence.",
+      "demonstrates": "Historical binary mini-project evidence. Selected real test predictions include errors first, with dataset labels and uncalibrated model confidence.",
+      "observations": "A wrong prediction can still carry a substantial score; confidence is not clinical certainty.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\efficientnet_predictions.png"
+    },
+    {
+      "filename": "cnn_accuracy.png",
+      "title": "Custom CNN recorded accuracy",
+      "caption": "Historical binary mini-project evidence. Accuracy curves from the randomly initialized CNN on the same manifest.",
+      "demonstrates": "Historical binary mini-project evidence. Accuracy curves from the randomly initialized CNN on the same manifest.",
+      "observations": "The first two epochs are near majority-class accuracy; validation accuracy rises to 88.9344% at epoch 3. This is not evidence of convergence.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\cnn_accuracy.png"
+    },
+    {
+      "filename": "cnn_loss.png",
+      "title": "Custom CNN recorded cross-entropy loss",
+      "caption": "Historical binary mini-project evidence. Training and validation loss for three from-scratch CNN epochs.",
+      "demonstrates": "Historical binary mini-project evidence. Training and validation loss for three from-scratch CNN epochs.",
+      "observations": "Validation loss falls to 0.288134; the short initial run does not establish maximum achievable CNN performance.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\cnn_loss.png"
+    },
+    {
+      "filename": "cnn_confusion_matrix.png",
+      "title": "Custom CNN held-out confusion matrix",
+      "caption": "Historical binary mini-project evidence. Actual rows and predicted columns follow Benign, ALL: [[27,48],[1,413]].",
+      "demonstrates": "Historical binary mini-project evidence. Actual rows and predicted columns follow Benign, ALL: [[27,48],[1,413]].",
+      "observations": "ALL recall is high but 48 false positives yield only 36% specificity.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\cnn_confusion_matrix.png"
+    },
+    {
+      "filename": "cnn_predictions.png",
+      "title": "Custom CNN selected held-out predictions",
+      "caption": "Historical binary mini-project evidence. Real test examples show CNN correct predictions and errors, without hiding the false negative.",
+      "demonstrates": "Historical binary mini-project evidence. Real test examples show CNN correct predictions and errors, without hiding the false negative.",
+      "observations": "Its false-negative image differs from EfficientNet\u2019s false-negative image even though the counts agree.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\cnn_predictions.png"
+    },
+    {
+      "filename": "comparison_metrics.png",
+      "title": "Held-out classification performance comparison",
+      "caption": "Historical binary mini-project evidence. Six metrics compare the two selected checkpoints on exactly the same 489 images.",
+      "demonstrates": "Historical binary mini-project evidence. Six metrics compare the two selected checkpoints on exactly the same 489 images.",
+      "observations": "Identical 99.7585% ALL recall coexists with 92% versus 36% specificity.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\comparison_metrics.png"
+    },
+    {
+      "filename": "comparison_confusion_matrices.png",
+      "title": "Side-by-side held-out confusion matrices",
+      "caption": "Historical binary mini-project evidence. Both models have 413 TP and one FN; Benign predictions differ strongly.",
+      "demonstrates": "Historical binary mini-project evidence. Both models have 413 TP and one FN; Benign predictions differ strongly.",
+      "observations": "EfficientNet has 42 fewer false positives. Matrices are descriptive image-level results.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\comparison_confusion_matrices.png"
+    },
+    {
+      "filename": "comparison_training_curves.png",
+      "title": "Recorded training and validation curves",
+      "caption": "Historical binary mini-project evidence. Loss and accuracy compare both three-epoch runs with separate train/validation curves.",
+      "demonstrates": "Historical binary mini-project evidence. Loss and accuracy compare both three-epoch runs with separate train/validation curves.",
+      "observations": "The models begin from different initial knowledge; equal epochs do not equal equal optimization difficulty.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\comparison_training_curves.png"
+    },
+    {
+      "filename": "gradcam_true_negative.png",
+      "title": "Correct Benign with Grad-CAM",
+      "caption": "Historical binary mini-project evidence. Ground truth Benign; predicted and explained class Benign; model confidence 96.9881%. Original, heatmap and overlay share the original dimensions.",
+      "demonstrates": "Historical binary mini-project evidence. Ground truth Benign; predicted and explained class Benign; model confidence 96.9881%. Original, heatmap and overlay share the original dimensions.",
+      "observations": "The map is spatially coarse and does not delineate cells. Benign prediction score is 96.9881%.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\gradcam_true_negative.png"
+    },
+    {
+      "filename": "gradcam_true_positive.png",
+      "title": "Correct ALL with Grad-CAM",
+      "caption": "Historical binary mini-project evidence. Ground truth ALL; predicted and explained class ALL; model confidence 99.9425%. Original, heatmap and overlay share the original dimensions.",
+      "demonstrates": "Historical binary mini-project evidence. Ground truth ALL; predicted and explained class ALL; model confidence 99.9425%. Original, heatmap and overlay share the original dimensions.",
+      "observations": "The ALL score is 99.9425%, but bright attribution at peripheral/background regions does not prove medically meaningful reasoning.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\gradcam_true_positive.png"
+    },
+    {
+      "filename": "gradcam_false_positive.png",
+      "title": "False positive with Grad-CAM",
+      "caption": "Historical binary mini-project evidence. Ground truth Benign; predicted and explained class ALL; model confidence 58.4051%. Original, heatmap and overlay share the original dimensions.",
+      "demonstrates": "Historical binary mini-project evidence. Ground truth Benign; predicted and explained class ALL; model confidence 58.4051%. Original, heatmap and overlay share the original dimensions.",
+      "observations": "Benign is predicted ALL at 58.4051%. Attribution near a peripheral region is descriptive and does not diagnose the cause of the error.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\gradcam_false_positive.png"
+    },
+    {
+      "filename": "gradcam_false_negative.png",
+      "title": "False negative with Grad-CAM",
+      "caption": "Historical binary mini-project evidence. Ground truth ALL; predicted and explained class Benign; model confidence 58.6592%. Original, heatmap and overlay share the original dimensions.",
+      "demonstrates": "Historical binary mini-project evidence. Ground truth ALL; predicted and explained class Benign; model confidence 58.6592%. Original, heatmap and overlay share the original dimensions.",
+      "observations": "ALL (Pre source) is predicted Benign at 58.6592%; the explanation targets Benign, the model decision, not the ground truth.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\gradcam_false_negative.png"
+    },
+    {
+      "filename": "gradcam_four_cases.png",
+      "title": "Four verified held-out Grad-CAM cases",
+      "caption": "Historical binary mini-project evidence. Four actual test examples cover correct Benign, correct ALL, false positive and false negative decisions. Figures annotate ground truth, prediction, explained class and model confidence.",
+      "demonstrates": "Historical binary mini-project evidence. Four actual test examples cover correct Benign, correct ALL, false positive and false negative decisions. Figures annotate ground truth, prediction, explained class and model confidence.",
+      "observations": "All maps are attribution evidence; no localization ground truth or clinical validity is established.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\gradcam_four_cases.png"
+    },
+    {
+      "filename": "dataset_split_distribution.png",
+      "title": "Source-stratified image split",
+      "caption": "Historical binary mini-project evidence. The unchanged seed-42 manifest assigns 2,279 training, 488 validation and 489 test images, preserving all four source categories.",
+      "demonstrates": "Historical binary mini-project evidence. The unchanged seed-42 manifest assigns 2,279 training, 488 validation and 489 test images, preserving all four source categories.",
+      "observations": "Stratification preserves source proportions but does not establish patient independence.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\dataset_split_distribution.png"
+    },
+    {
+      "filename": "computational_efficiency.png",
+      "title": "Descriptive computational efficiency comparison",
+      "caption": "Historical binary mini-project evidence. Total parameters, recorded train-plus-validation epoch seconds and checkpoint MiB compare the completed runs. Parameter and storage panels use logarithmic axes.",
+      "demonstrates": "Historical binary mini-project evidence. Total parameters, recorded train-plus-validation epoch seconds and checkpoint MiB compare the completed runs. Parameter and storage panels use logarithmic axes.",
+      "observations": "CNN is smaller and has lower recorded time, but CPU sessions and training regimes differ; this is not an inference speed benchmark.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\computational_efficiency.png"
+    },
+    {
+      "filename": "architecture_01_end_to_end.png",
+      "title": "Historical v1: Complete project architecture",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for complete project architecture; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for complete project architecture; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_01_end_to_end.png"
+    },
+    {
+      "filename": "architecture_01_end_to_end.svg",
+      "title": "Historical v1: Complete project architecture",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for complete project architecture; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for complete project architecture; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_01_end_to_end.svg"
+    },
+    {
+      "filename": "architecture_02_dataset.png",
+      "title": "Historical v1: Dataset and preprocessing",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for dataset and preprocessing; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for dataset and preprocessing; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_02_dataset.png"
+    },
+    {
+      "filename": "architecture_02_dataset.svg",
+      "title": "Historical v1: Dataset and preprocessing",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for dataset and preprocessing; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for dataset and preprocessing; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_02_dataset.svg"
+    },
+    {
+      "filename": "architecture_03_efficientnet.png",
+      "title": "Historical v1: EfficientNet-B0 transfer learning",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for efficientnet-b0 transfer learning; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for efficientnet-b0 transfer learning; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_03_efficientnet.png"
+    },
+    {
+      "filename": "architecture_03_efficientnet.svg",
+      "title": "Historical v1: EfficientNet-B0 transfer learning",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for efficientnet-b0 transfer learning; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for efficientnet-b0 transfer learning; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_03_efficientnet.svg"
+    },
+    {
+      "filename": "architecture_04_cnn.png",
+      "title": "Historical v1: Custom CNN verified tensor dimensions",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for custom cnn verified tensor dimensions; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for custom cnn verified tensor dimensions; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_04_cnn.png"
+    },
+    {
+      "filename": "architecture_04_cnn.svg",
+      "title": "Historical v1: Custom CNN verified tensor dimensions",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for custom cnn verified tensor dimensions; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for custom cnn verified tensor dimensions; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_04_cnn.svg"
+    },
+    {
+      "filename": "architecture_05_training.png",
+      "title": "Historical v1: Training and validation workflow",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for training and validation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for training and validation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_05_training.png"
+    },
+    {
+      "filename": "architecture_05_training.svg",
+      "title": "Historical v1: Training and validation workflow",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for training and validation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for training and validation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_05_training.svg"
+    },
+    {
+      "filename": "architecture_06_evaluation.png",
+      "title": "Historical v1: Held-out evaluation workflow",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for held-out evaluation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for held-out evaluation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_06_evaluation.png"
+    },
+    {
+      "filename": "architecture_06_evaluation.svg",
+      "title": "Historical v1: Held-out evaluation workflow",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for held-out evaluation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for held-out evaluation workflow; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_06_evaluation.svg"
+    },
+    {
+      "filename": "architecture_07_gradcam.png",
+      "title": "Historical v1: Native PyTorch Grad-CAM computation",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for native pytorch grad-cam computation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for native pytorch grad-cam computation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_07_gradcam.png"
+    },
+    {
+      "filename": "architecture_07_gradcam.svg",
+      "title": "Historical v1: Native PyTorch Grad-CAM computation",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for native pytorch grad-cam computation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for native pytorch grad-cam computation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_07_gradcam.svg"
+    },
+    {
+      "filename": "architecture_08_cli.png",
+      "title": "Historical v1: Unified CLI inference and explainability",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for unified cli inference and explainability; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for unified cli inference and explainability; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_08_cli.png"
+    },
+    {
+      "filename": "architecture_08_cli.svg",
+      "title": "Historical v1: Unified CLI inference and explainability",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for unified cli inference and explainability; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for unified cli inference and explainability; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_08_cli.svg"
+    },
+    {
+      "filename": "architecture_09_comparison.png",
+      "title": "Historical v1: Comparative model evaluation",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for comparative model evaluation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for comparative model evaluation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_09_comparison.png"
+    },
+    {
+      "filename": "architecture_09_comparison.svg",
+      "title": "Historical v1: Comparative model evaluation",
+      "caption": "Historical binary mini-project evidence. Implementation-derived workflow for comparative model evaluation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "demonstrates": "Historical binary mini-project evidence. Implementation-derived workflow for comparative model evaluation; boxes and arrows follow the repository functions and verified tensor shapes.",
+      "observations": "The graph has no unimplemented processing stage. Test data do not select checkpoints, and explanations do not train the model.",
+      "section": "Original binary experiments",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets\\figures\\architecture_09_comparison.svg"
+    },
+    {
+      "filename": "subtype_confusion_matrix.png",
+      "title": "Subtype: Held-out confusion matrix",
+      "caption": "Rows are ground truth and columns predictions where applicable; ordered classes: Early, Pre, Pro. Evaluation uses 414 images.",
+      "demonstrates": "Rows are ground truth and columns predictions where applicable; ordered classes: Early, Pre, Pro. Evaluation uses 414 images.",
+      "observations": "Accuracy 99.2754%; balanced accuracy 99.3197%; macro F1 99.3174%. Images are selected from actual prediction records, including available errors.",
+      "section": "Subtype evaluation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97\\plots\\confusion_matrix.png"
+    },
+    {
+      "filename": "subtype_per_class_metrics.png",
+      "title": "Subtype: Per-class precision, recall and F1",
+      "caption": "Rows are ground truth and columns predictions where applicable; ordered classes: Early, Pre, Pro. Evaluation uses 414 images.",
+      "demonstrates": "Rows are ground truth and columns predictions where applicable; ordered classes: Early, Pre, Pro. Evaluation uses 414 images.",
+      "observations": "Accuracy 99.2754%; balanced accuracy 99.3197%; macro F1 99.3174%. Images are selected from actual prediction records, including available errors.",
+      "section": "Subtype evaluation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97\\plots\\per_class_metrics.png"
+    },
+    {
+      "filename": "subtype_sample_predictions.png",
+      "title": "Subtype: Actual representative predictions",
+      "caption": "Rows are ground truth and columns predictions where applicable; ordered classes: Early, Pre, Pro. Evaluation uses 414 images.",
+      "demonstrates": "Rows are ground truth and columns predictions where applicable; ordered classes: Early, Pre, Pro. Evaluation uses 414 images.",
+      "observations": "Accuracy 99.2754%; balanced accuracy 99.3197%; macro F1 99.3174%. Images are selected from actual prediction records, including available errors.",
+      "section": "Subtype evaluation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97\\plots\\sample_predictions.png"
+    },
+    {
+      "filename": "hierarchical_confusion_matrix.png",
+      "title": "Hierarchical: Held-out confusion matrix",
+      "caption": "Rows are ground truth and columns predictions where applicable; ordered classes: Benign, Early, Pre, Pro. Evaluation uses 489 images.",
+      "demonstrates": "Rows are ground truth and columns predictions where applicable; ordered classes: Benign, Early, Pre, Pro. Evaluation uses 489 images.",
+      "observations": "Accuracy 97.9550%; balanced accuracy 97.3173%; macro F1 97.6941%. Images are selected from actual prediction records, including available errors.",
+      "section": "Hierarchical evaluation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\plots\\confusion_matrix.png"
+    },
+    {
+      "filename": "hierarchical_per_class_metrics.png",
+      "title": "Hierarchical: Per-class precision, recall and F1",
+      "caption": "Rows are ground truth and columns predictions where applicable; ordered classes: Benign, Early, Pre, Pro. Evaluation uses 489 images.",
+      "demonstrates": "Rows are ground truth and columns predictions where applicable; ordered classes: Benign, Early, Pre, Pro. Evaluation uses 489 images.",
+      "observations": "Accuracy 97.9550%; balanced accuracy 97.3173%; macro F1 97.6941%. Images are selected from actual prediction records, including available errors.",
+      "section": "Hierarchical evaluation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\plots\\per_class_metrics.png"
+    },
+    {
+      "filename": "hierarchical_sample_predictions.png",
+      "title": "Hierarchical: Actual representative predictions",
+      "caption": "Rows are ground truth and columns predictions where applicable; ordered classes: Benign, Early, Pre, Pro. Evaluation uses 489 images.",
+      "demonstrates": "Rows are ground truth and columns predictions where applicable; ordered classes: Benign, Early, Pre, Pro. Evaluation uses 489 images.",
+      "observations": "Accuracy 97.9550%; balanced accuracy 97.3173%; macro F1 97.6941%. Images are selected from actual prediction records, including available errors.",
+      "section": "Hierarchical evaluation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\plots\\sample_predictions.png"
+    },
+    {
+      "filename": "hierarchical_error_propagation.png",
+      "title": "Stage-wise hierarchical outcomes",
+      "caption": "Mutually exclusive outcomes separate Stage 1 routing errors, subtype errors after correct routing and correct final decisions.",
+      "demonstrates": "Mutually exclusive outcomes separate Stage 1 routing errors, subtype errors after correct routing and correct final decisions.",
+      "observations": "{'stage1_false_positive': 6, 'stage1_false_negative': 1, 'stage2_subtype_error': 3, 'correct': 479}; Stage 2 invocation count 419",
+      "section": "Error propagation",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\plots\\error_propagation.png"
+    },
+    {
+      "filename": "subtype_head_initial_accuracy.png",
+      "title": "Subtype head_initial accuracy",
+      "caption": "Saved train/validation accuracy over 3 epochs in this phase. Selection uses validation loss.",
+      "demonstrates": "Saved train/validation accuracy over 3 epochs in this phase. Selection uses validation loss.",
+      "observations": "Minimum phase validation loss: 0.13899778. This phase is part of a bounded single-seed protocol.",
+      "section": "Training methodology",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_initial\\plots\\training_accuracy.png"
+    },
+    {
+      "filename": "subtype_head_initial_loss.png",
+      "title": "Subtype head_initial loss",
+      "caption": "Saved train/validation loss over 3 epochs in this phase. Selection uses validation loss.",
+      "demonstrates": "Saved train/validation loss over 3 epochs in this phase. Selection uses validation loss.",
+      "observations": "Minimum phase validation loss: 0.13899778. This phase is part of a bounded single-seed protocol.",
+      "section": "Training methodology",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_initial\\plots\\training_loss.png"
+    },
+    {
+      "filename": "subtype_head_continuation_accuracy.png",
+      "title": "Subtype head_continuation accuracy",
+      "caption": "Saved train/validation accuracy over 7 epochs in this phase. Selection uses validation loss.",
+      "demonstrates": "Saved train/validation accuracy over 7 epochs in this phase. Selection uses validation loss.",
+      "observations": "Minimum phase validation loss: 0.05343805. This phase is part of a bounded single-seed protocol.",
+      "section": "Training methodology",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_continuation\\plots\\training_accuracy.png"
+    },
+    {
+      "filename": "subtype_head_continuation_loss.png",
+      "title": "Subtype head_continuation loss",
+      "caption": "Saved train/validation loss over 7 epochs in this phase. Selection uses validation loss.",
+      "demonstrates": "Saved train/validation loss over 7 epochs in this phase. Selection uses validation loss.",
+      "observations": "Minimum phase validation loss: 0.05343805. This phase is part of a bounded single-seed protocol.",
+      "section": "Training methodology",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_continuation\\plots\\training_loss.png"
+    },
+    {
+      "filename": "subtype_fine_tune_accuracy.png",
+      "title": "Subtype fine_tune accuracy",
+      "caption": "Saved train/validation accuracy over 5 epochs in this phase. Selection uses validation loss.",
+      "demonstrates": "Saved train/validation accuracy over 5 epochs in this phase. Selection uses validation loss.",
+      "observations": "Minimum phase validation loss: 0.03086247. This phase is part of a bounded single-seed protocol.",
+      "section": "Training methodology",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\fine_tune\\plots\\training_accuracy.png"
+    },
+    {
+      "filename": "subtype_fine_tune_loss.png",
+      "title": "Subtype fine_tune loss",
+      "caption": "Saved train/validation loss over 5 epochs in this phase. Selection uses validation loss.",
+      "demonstrates": "Saved train/validation loss over 5 epochs in this phase. Selection uses validation loss.",
+      "observations": "Minimum phase validation loss: 0.03086247. This phase is part of a bounded single-seed protocol.",
+      "section": "Training methodology",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\fine_tune\\plots\\training_loss.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_correct_benign.png",
+      "title": "Measured attribution: correct_benign",
+      "caption": "Ground truth Benign; final predicted category Benign. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Benign; final predicted category Benign. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary Benign score 96.9881%. Subtype inference and attribution are skipped by the gate. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_benign\\WBC-Benign-014_20261210T110224_e4a32b95\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_correct_early.png",
+      "title": "Measured attribution: correct_early",
+      "caption": "Ground truth Early; final predicted category Early. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Early; final predicted category Early. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary ALL score 99.9425%. Conditional subtype Early score 61.8266%. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_early\\WBC-Malignant-Early-009_20261210T110224_e38eedc2\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_correct_pre.png",
+      "title": "Measured attribution: correct_pre",
+      "caption": "Ground truth Pre; final predicted category Pre. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Pre; final predicted category Pre. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary ALL score 98.6198%. Conditional subtype Pre score 93.3002%. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_correct_pro.png",
+      "title": "Measured attribution: correct_pro",
+      "caption": "Ground truth Pro; final predicted category Pro. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Pro; final predicted category Pro. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary ALL score 97.6243%. Conditional subtype Pro score 92.6099%. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pro\\WBC-Malignant-Pro-008_20261210T110226_39331048\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_stage1_false_positive.png",
+      "title": "Measured attribution: stage1_false_positive",
+      "caption": "Ground truth Benign; final predicted category Early. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Benign; final predicted category Early. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary ALL score 58.4051%. Conditional subtype Early score 64.6184%. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_positive\\WBC-Benign-059_20261210T110227_877e8dbf\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_stage1_false_negative.png",
+      "title": "Measured attribution: stage1_false_negative",
+      "caption": "Ground truth Pre; final predicted category Benign. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Pre; final predicted category Benign. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary Benign score 58.6592%. Subtype inference and attribution are skipped by the gate. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\stage1_false_negative\\WBC-Malignant-Pre-153_20261210T110228_7ec7002c\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_subtype_error_early.png",
+      "title": "Measured attribution: subtype_error_early",
+      "caption": "Ground truth Early; final predicted category Pre. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Early; final predicted category Pre. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary ALL score 99.6979%. Conditional subtype Pre score 90.3931%. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_early\\WBC-Malignant-Early-316_20261210T110229_74c908b9\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_subtype_error_pre.png",
+      "title": "Measured attribution: subtype_error_pre",
+      "caption": "Ground truth Pre; final predicted category Early. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "demonstrates": "Ground truth Pre; final predicted category Early. Binary and subtype maps use separate model-logit gradients and independent normalization.",
+      "observations": "Binary ALL score 91.9189%. Conditional subtype Early score 40.4333%. The maps do not establish localization or medically meaningful reasoning.",
+      "section": "Explainability and error analysis",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\subtype_error_pre\\WBC-Malignant-Pre-243_20261210T110230_b625e209\\visualization.png"
+    },
+    {
+      "filename": "hierarchical_gradcam_report_cases.png",
+      "title": "Actual hierarchical attribution examples",
+      "caption": "Measured correct categories and available routing/subtype errors; unavailable categories are listed in the experiment JSON.",
+      "demonstrates": "Measured correct categories and available routing/subtype errors; unavailable categories are listed in the experiment JSON.",
+      "observations": "8 selected cases; no assumed or synthetic error examples.",
+      "section": "Explainability",
+      "source": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\report_examples.png"
+    },
+    {
+      "filename": "subtype_class_distribution.png",
+      "title": "Ground-truth ALL subtype distribution",
+      "caption": "Counts derived directly from the preserved manifest.",
+      "demonstrates": "Counts derived directly from the preserved manifest.",
+      "observations": "{'Early': 985, 'Pre': 963, 'Pro': 804}",
+      "section": "Dataset",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "binary_class_distribution.png",
+      "title": "Original binary distribution",
+      "caption": "Counts derived directly from the preserved manifest.",
+      "demonstrates": "Counts derived directly from the preserved manifest.",
+      "observations": "{'Benign': 504, 'ALL': 2752}",
+      "section": "Dataset",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "subtype_split_distribution.png",
+      "title": "Unchanged subtype split allocation",
+      "caption": "Ground-truth ALL rows are filtered without repartitioning.",
+      "demonstrates": "Ground-truth ALL rows are filtered without repartitioning.",
+      "observations": "Training 1926, validation 412, test 414. Patient independence remains unverified.",
+      "section": "Dataset",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "subtype_training_curves.png",
+      "title": "Phase-aware subtype learning curves",
+      "caption": "Head continuation preserves training state; fine-tuning starts from the best head with a new low-rate optimizer.",
+      "demonstrates": "Head continuation preserves training state; fine-tuning starts from the best head with a new low-rate optimizer.",
+      "observations": "Executed 15 total epochs; selected fine_tune epoch 4 by validation loss.",
+      "section": "Training",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "hierarchical_computational_resources.png",
+      "title": "Model parameter and checkpoint-size comparison",
+      "caption": "Counts and saved file sizes; checkpoint files include optimizer state and metadata.",
+      "demonstrates": "Counts and saved file sizes; checkpoint files include optimizer state and metadata.",
+      "observations": "Hierarchy retains two independent EfficientNet models; Stage 2 executes for 419 of 489 observed test images. File size is not inference latency.",
+      "section": "Computational efficiency",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_10_hierarchical_system.png",
+      "title": "Complete hierarchical system",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_10_hierarchical_system.svg",
+      "title": "Complete hierarchical system",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_11_hierarchical_inference.png",
+      "title": "Hard-gated inference",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_11_hierarchical_inference.svg",
+      "title": "Hard-gated inference",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_12_subtype_architecture.png",
+      "title": "Subtype EfficientNet-B0",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_12_subtype_architecture.svg",
+      "title": "Subtype EfficientNet-B0",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_13_subtype_training.png",
+      "title": "Validation-only bounded training",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_13_subtype_training.svg",
+      "title": "Validation-only bounded training",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_14_subtype_evaluation.png",
+      "title": "Known-ALL evaluation",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_14_subtype_evaluation.svg",
+      "title": "Known-ALL evaluation",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_15_hierarchical_evaluation.png",
+      "title": "End-to-end evaluation",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_15_hierarchical_evaluation.svg",
+      "title": "End-to-end evaluation",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_16_paired_gradcam.png",
+      "title": "Paired model attribution",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_16_paired_gradcam.svg",
+      "title": "Paired model attribution",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_17_error_propagation.png",
+      "title": "Stage-wise error accounting",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_17_error_propagation.svg",
+      "title": "Stage-wise error accounting",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_18_dataset_projection.png",
+      "title": "Subtype labels without resplitting",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    },
+    {
+      "filename": "architecture_18_dataset_projection.svg",
+      "title": "Subtype labels without resplitting",
+      "caption": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "demonstrates": "Actual implemented workflow; companion Mermaid source provided. Export renderer: Matplotlib.",
+      "observations": "No patient-separated validation, clinical decision service or unexecuted optional comparator is represented.",
+      "section": "Architecture",
+      "source": "Derived from saved numerical artifacts"
+    }
+  ],
+  "diagram_renderer": "Matplotlib exports with companion Mermaid sources",
+  "optional_experiments": {
+    "subtype_custom_cnn": "not executed",
+    "direct_four_class_efficientnet": "not executed"
+  },
+  "references": {
+    "dataset": "https://www.kaggle.com/datasets/mehradaria/leukemia",
+    "associated_publication": "https://doi.org/10.1002/int.22753",
+    "publisher_abstract_image_count": 3562,
+    "local_original_count": 3256,
+    "discrepancy_resolution": null
+  },
+  "evidence_build_environment": {
+    "recorded_utc": "2026-12-10T11:12:45.293728+00:00",
+    "packages": {
+      "torch": "2.14.0+cpu",
+      "torchvision": "0.29.0+cpu",
+      "numpy": "2.5.2",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "Pillow": "12.3.0",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1"
+    },
+    "status": "Current evidence-build environment; not a replacement for historical training metadata"
+  }
+}

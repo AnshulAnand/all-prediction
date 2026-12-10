@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "task_id": "all_subtype",
+  "class_names": [
+    "Early",
+    "Pre",
+    "Pro"
+  ],
+  "seed": 42,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "loss": "unweighted CrossEntropyLoss",
+  "initial_epochs": 3,
+  "protocol": "bounded",
+  "head_max_epochs": 10,
+  "fine_tune_max_epochs": 5,
+  "head_patience": 3,
+  "fine_tune_patience": 2,
+  "min_delta": 0.0001,
+  "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "preprocessing": {
+    "image_size": 224,
+    "rgb": true,
+    "resize": "bilinear_antialias",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "pretraining": "IMAGENET1K_V1",
+  "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+  "num_workers": 0,
+  "image_size": 224,
+  "phase": "head_continuation",
+  "requested_epochs": 7,
+  "parent_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_initial\\last.pth",
+  "parent_sha256": "6d8459975acf3819d08e2d4f6c7148e79fbf320f5d4ee5193f989151d6533c54",
+  "device": "cpu",
+  "environment": {
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0+cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "torch_threads": 6,
+    "cuda_available": false
+  },
+  "started_utc": "2026-12-10T10:49:40.197617+00:00",
+  "total_parameters": 4011391,
+  "trainable_parameters": 3843,
+  "fit_wall_seconds": 370.29721709992737,
+  "training_seconds": 369.83740489999764,
+  "completed_epochs": 7,
+  "history": [
+    {
+      "epoch": 4,
+      "train_loss": 0.11150039331687697,
+      "train_accuracy": 0.9719626168224299,
+      "val_loss": 0.10988441890883215,
+      "val_accuracy": 0.9854368932038835,
+      "seconds": 50.409009400056675
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.09992828331539565,
+      "train_accuracy": 0.9730010384215991,
+      "val_loss": 0.09678740502850523,
+      "val_accuracy": 0.9854368932038835,
+      "seconds": 52.71595220011659
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.08518100351865016,
+      "train_accuracy": 0.9797507788161994,
+      "val_loss": 0.084547963101887,
+      "val_accuracy": 0.9878640776699029,
+      "seconds": 57.05265900003724
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.09835262408601904,
+      "train_accuracy": 0.9683281412253375,
+      "val_loss": 0.0796397667993041,
+      "val_accuracy": 0.9878640776699029,
+      "seconds": 55.452101999893785
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0964151352976651,
+      "train_accuracy": 0.9719626168224299,
+      "val_loss": 0.05956328407074641,
+      "val_accuracy": 0.9927184466019418,
+      "seconds": 52.13114310009405
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.07859698619968175,
+      "train_accuracy": 0.9766355140186916,
+      "val_loss": 0.053789797121459995,
+      "val_accuracy": 0.9975728155339806,
+      "seconds": 50.15062329987995
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.08169501958954557,
+      "train_accuracy": 0.9761163032191069,
+      "val_loss": 0.053438049569291976,
+      "val_accuracy": 0.9927184466019418,
+      "seconds": 51.925915899919346
+    }
+  ]
+}

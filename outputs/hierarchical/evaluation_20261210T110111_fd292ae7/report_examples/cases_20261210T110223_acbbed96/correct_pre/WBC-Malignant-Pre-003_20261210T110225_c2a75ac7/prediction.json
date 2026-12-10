@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "decision_policy": "hard_hierarchy",
+  "binary": {
+    "predicted_class": "ALL",
+    "predicted_label": 1,
+    "confidence": 0.986198365688324,
+    "logits": [
+      -2.176398277282715,
+      2.0926740169525146
+    ],
+    "probabilities": {
+      "Benign": 0.013801606371998787,
+      "ALL": 0.986198365688324
+    },
+    "explained_class": "ALL",
+    "gradcam": {
+      "target_layer": "features.8",
+      "activation_shape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "zero_heatmap": false,
+      "heatmap_min": 0.0,
+      "heatmap_max": 0.9975848197937012
+    }
+  },
+  "subtype": {
+    "executed": true,
+    "predicted_label": 1,
+    "predicted_class": "Pre",
+    "logits": [
+      -0.4151143729686737,
+      2.2741100788116455,
+      -3.2789788246154785
+    ],
+    "conditional_confidence": 0.9330019950866699,
+    "conditional_probabilities": {
+      "Early": 0.06338218599557877,
+      "Pre": 0.9330019950866699,
+      "Pro": 0.0036158182192593813
+    },
+    "skipped_reason": null,
+    "explained_class": "Pre",
+    "gradcam": {
+      "target_layer": "features.8",
+      "activation_shape": [
+        1,
+        1280,
+        7,
+        7
+      ],
+      "zero_heatmap": false,
+      "heatmap_min": 0.0,
+      "heatmap_max": 0.9985524415969849
+    }
+  },
+  "final": {
+    "predicted_class": "Pre",
+    "predicted_label": 2
+  },
+  "combined_scores": {
+    "Benign": 0.013801606371998787,
+    "Early": 0.06250740824259315,
+    "Pre": 0.9201250427384196,
+    "Pro": 0.0035659140184596677
+  },
+  "score_semantics": "Uncalibrated softmax outputs; subtype scores conditional on ALL. Products are not the hard decision policy.",
+  "model_provenance": {
+    "binary_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\models\\best_efficientnet_b0.pth",
+    "binary_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+    "subtype_selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+    "subtype_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f"
+  },
+  "source": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-003.jpg",
+  "ground_truth": "Pre",
+  "files": {
+    "original": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\original.png",
+    "visualization": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\visualization.png",
+    "prediction": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\prediction.json",
+    "binary_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\binary_heatmap.png",
+    "binary_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\binary_overlay.png",
+    "subtype_heatmap": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\subtype_heatmap.png",
+    "subtype_overlay": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7\\report_examples\\cases_20261210T110223_acbbed96\\correct_pre\\WBC-Malignant-Pre-003_20261210T110225_c2a75ac7\\subtype_overlay.png"
+  }
+}

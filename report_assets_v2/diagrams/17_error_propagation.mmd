@@ -1,0 +1,10 @@
+flowchart TD
+  n0["Benign truth / ALL truth"]
+  n1["Stage 1 FP or FN -> irreversible gate error"]
+  n2["Correct ALL route -> subtype correct or incorrect"]
+  n3["Correct final = correct Benign + correct routed subtype"]
+  n4["Mutually exclusive counts sum to 489"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4

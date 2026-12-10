@@ -8,6 +8,8 @@ from . import config
 from .dataset import get_transforms
 from .model import create_efficientnet_b0
 from .utils import get_device, load_checkpoint
+from .inference_core import prepare_image, infer_preprocessed
+from .tasks import BINARY
 
 
 def infer_image(image: Image.Image | Path | str, checkpoint_path: Path = config.MODEL_PATH,
@@ -18,45 +20,18 @@ def infer_image(image: Image.Image | Path | str, checkpoint_path: Path = config.
     Call with a cached model for uploads. This function performs no saving,
     subprocess execution, plotting or interactive display.
     """
+    # Keep target validation ahead of model loading, as in the binary API.
     if target_class is not None and not gradcam:
         raise ValueError("target_class requires gradcam=True")
-    if isinstance(target_class, str):
-        names = {name.lower(): i for i, name in enumerate(config.CLASS_NAMES)}
-        if target_class.lower() not in names:
-            raise ValueError("Target class must be Benign or ALL")
-        target_class = names[target_class.lower()]
-    if target_class is not None and (not isinstance(target_class, int) or isinstance(target_class, bool)
-                                     or target_class not in (0, 1)):
-        raise ValueError("Target class must be Benign/0 or ALL/1")
-    if isinstance(image, Image.Image):
-        original = image.convert("RGB").copy()
-    else:
-        with Image.open(image) as opened:
-            original = opened.convert("RGB").copy()
+    BINARY.target(target_class)
     if model is None:
         model, device = load_model(checkpoint_path, device)
     else:
         device = device or next(model.parameters()).device
-    model.eval()
-    tensor = get_transforms(training=False)(original).unsqueeze(0).to(device)
-    heatmap = overlay = explained = metadata = None
-    if gradcam:
-        from .gradcam import gradcam_forward, overlay_heatmap
-        logits, heatmap, target, metadata = gradcam_forward(model, tensor, original.size, target_class)
-        overlay = overlay_heatmap(original, heatmap)
-        explained = config.CLASS_NAMES[target]
-    else:
-        with torch.inference_mode():
-            logits = model(tensor)
-    if logits.shape != (1, 2) or not torch.isfinite(logits).all():
-        raise ValueError("Expected finite two-class logits")
-    probabilities = torch.softmax(logits, dim=1)[0].cpu().tolist()
-    label = int(probabilities[1] > probabilities[0])
-    return {"predicted_class": config.CLASS_NAMES[label], "predicted_label": label,
-            "confidence": float(probabilities[label]),
-            "probabilities": dict(zip(config.CLASS_NAMES, map(float, probabilities))),
-            "original": original, "heatmap": heatmap, "overlay": overlay,
-            "explained_class": explained, "gradcam": metadata}
+    original, tensor = prepare_image(image, device)
+    result = infer_preprocessed(model, tensor, original, BINARY, gradcam, target_class)
+    result.pop("logits")  # The existing public result fields remain unchanged.
+    return {**result, "original": original}
 
 
 def load_model(checkpoint_path: Path = config.MODEL_PATH,

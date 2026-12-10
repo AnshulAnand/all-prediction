@@ -1,12 +1,63 @@
 # Deep Learning-Based Detection of Acute Lymphoblastic Leukemia from Microscopic Blood Smear Images
 
-This completed academic computer-aided image-screening project classifies **individual microscopic images**, not patients. The final submission comprises three phases:
+This completed academic computer-aided image-screening project classifies **individual microscopic images**, not patients. The preserved original mini-project submission comprises three phases:
 
 1. **Phase 1 — EfficientNet-B0:** dataset preparation, preprocessing, transfer learning, training, held-out evaluation and single-image inference.
 2. **Phase 2 — Explainable AI using Grad-CAM:** native class-logit attribution, heatmaps, overlays and unified CLI prediction.
 3. **Phase 3 — Comparative Model Analysis:** a custom CNN trained from scratch, held-out evaluation and descriptive statistical comparison on the identical split.
 
 The final user-facing academic demonstration is `python main.py predict --image PATH --gradcam`, with optional `--target-class Benign|ALL`. The self-contained report and presentation evidence is in [report_assets/PROJECT_FINAL_SUMMARY.md](report_assets/PROJECT_FINAL_SUMMARY.md), with exact results, figures, diagrams, a viva guide and an 18-slide outline. `report_assets.zip` packages this directory for transfer. No patient-level diagnostic, clinical or malignant-cell-localization validation is claimed.
+
+
+## Completed major-project extension: hierarchical dataset subtypes
+
+A separate ImageNet-pretrained EfficientNet-B0 now predicts Early, Pre or Pro only
+when the preserved binary model predicts ALL. Benign decisions skip Stage 2.
+The binary custom CNN comparison remains available. Source names represent dataset
+subtype categories, not sequential stages of cancer progression.
+
+| Evaluation task | Test images | Correct | Accuracy | Macro F1 |
+|---|---:|---:|---:|---:|
+| Standalone subtype, ground-truth ALL | 414 | 411 | 99.2754% | 99.3174% |
+| Complete hard-gated hierarchy | 489 | 479 | 97.9550% | 97.6941% |
+
+The hierarchy has six binary false positives, one binary false negative and three
+subtype errors. Stage 2 runs on 419/489 images. These tasks have different
+ denominators; their accuracy values are not equivalent model comparisons.
+
+The actual bounded CPU experiment ran three initial head epochs, continued through
+head epoch 10, then ran five low-rate fine-tuning epochs. Validation loss selected
+fine-tuning epoch 4 (0.0308624681). Test data did not select the checkpoint.
+
+```powershell
+.venv\Scripts\python.exe -B main.py predict --image "PATH"
+.venv\Scripts\python.exe -B main.py predict --image "PATH" --subtype
+.venv\Scripts\python.exe -B main.py predict --image "PATH" --subtype --gradcam
+.venv\Scripts\python.exe -B main.py predict --image "PATH" --subtype --gradcam --binary-target-class ALL --subtype-target-class Pre --show
+```
+
+The existing binary command/API remains unchanged and requires no subtype
+checkpoint. Hierarchy defaults to
+`outputs/subtype/experiment_20261210/selection.json`; use `--selection` to choose
+another finalized experiment. Explanations are model-specific and never override
+routing. Confidence and conditional scores are uncalibrated, not clinical certainty.
+
+See [the complete technical guide](docs/14_HIERARCHICAL_CLASSIFICATION.md),
+[measured results](report_assets_v2/FINAL_RESULTS.md),
+[versioned report evidence](report_assets_v2/PROJECT_FINAL_SUMMARY.md), and
+`notebooks/03_hierarchical_classification.ipynb`. `report_assets_v2.zip` packages the
+new academic evidence. The original `report_assets/`, ZIP, manifest, checkpoints,
+notebooks and experiment results remain byte-identical.
+
+The existing local interface adds an opt-in **Hierarchical subtypes** mode and reads
+new saved metrics. It remains a technical utility outside academic evidence.
+
+Image-level splitting, unknown patient overlap, class imbalance, reused test data,
+one seed and bounded training limit the findings. No external or clinical
+validation exists. Grad-CAM is attribution, not validated cell localization.
+The associated publication abstract reports 3562 images; the local Original subset
+contains 3256. Archive version, license and patient membership remain unverified.
+Optional subtype CNN and direct four-class experiments were not executed.
 
 ## Dataset and labels
 

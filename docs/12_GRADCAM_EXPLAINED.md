@@ -180,3 +180,7 @@ Softmax confidence is not calibrated disease probability. Patient IDs remain
 unavailable, and the underlying image-level split may contain patient overlap.
 The report is descriptive post-evaluation evidence; do not tune the classifier
 or target-layer selection against its test errors.
+
+## Hierarchical extension
+
+The binary implementation remains compatible. gradcam_forward now accepts keyword-only num_classes (default2). Both EfficientNet models use features.8. src.inference_core invokes the same implementation for two or three logits. A predicted ALL image receives separate binary and subtype explanations; a Benign gate skips subtype. See [current execution flow and results](14_HIERARCHICAL_CLASSIFICATION.md).

@@ -1,0 +1,10 @@
+flowchart TD
+  n0["Read original path / source_class / label / split"]
+  n1["Validate binary mapping and exact membership"]
+  n2["Filter label == ALL; copy DataFrame"]
+  n3["Early=0 / Pre=1 / Pro=2"]
+  n4["Reuse existing transforms, Dataset and DataLoaders"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4

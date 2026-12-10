@@ -1,0 +1,34 @@
+{
+  "executed_commands": [
+    ".venv\\Scripts\\python.exe -B main.py train-subtype --run-dir outputs/subtype/experiment_20261210 --protocol bounded --epochs 3 --stop-after initial",
+    ".venv\\Scripts\\python.exe -B main.py train-subtype --run-dir outputs/subtype/experiment_20261210 --protocol bounded --epochs 3 --resume --stop-after selection",
+    ".venv\\Scripts\\python.exe -B main.py evaluate-subtype --selection outputs/subtype/experiment_20261210/selection.json",
+    ".venv\\Scripts\\python.exe -B main.py evaluate-hierarchy --selection outputs/subtype/experiment_20261210/selection.json",
+    ".venv\\Scripts\\python.exe -B main.py hierarchy-examples --evaluation-dir outputs/hierarchical/evaluation_20261210T110111_fd292ae7",
+    ".venv\\Scripts\\python.exe -B scripts/audit_hierarchical.py --subtype-dir outputs/subtype/experiment_20261210/evaluations/subtype_20261210T110049_2afecd97 --hierarchy-dir outputs/hierarchical/evaluation_20261210T110111_fd292ae7",
+    ".venv\\Scripts\\python.exe -B scripts/smoke_hierarchical_cli.py",
+    ".venv\\Scripts\\python.exe -B scripts/build_hierarchical_assets.py --subtype-dir outputs/subtype/experiment_20261210/evaluations/subtype_20261210T110049_2afecd97 --hierarchy-dir outputs/hierarchical/evaluation_20261210T110111_fd292ae7"
+  ],
+  "additional_actual_prediction_commands": "cli_smoke.json",
+  "training_console_note": "Continuation printed epoch/additional_epochs; history correctly records epochs4?10.",
+  "notebook_execution": {
+    "command": ".venv\\Scripts\\python.exe -X utf8 -B -",
+    "client": "nbclient.NotebookClient",
+    "kernel_argv": [
+      "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\.venv\\Scripts\\python.exe",
+      "-m",
+      "ipykernel_launcher",
+      "-f",
+      "{connection_file}"
+    ],
+    "notebook": "notebooks/03_hierarchical_classification.ipynb",
+    "executed_code_cells": 8,
+    "saved_errors": 0,
+    "experiment_calls": false
+  },
+  "completion_commands": [
+    ".venv\\Scripts\\python.exe -B scripts/verify_hierarchical_interface.py",
+    ".venv\\Scripts\\python.exe -B scripts/verify_hierarchical_package.py",
+    "git -c safe.directory='C:/Users/anand/OneDrive/Desktop/Work Space/mini project 7th sem/all-detection' diff --check"
+  ]
+}

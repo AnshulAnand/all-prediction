@@ -17,3 +17,7 @@ experiment outputs. See `docs/13_STREAMLIT_APPLICATION.md` for validation detail
 Use `src.gradcam_outputs` only when explicit file export is wanted. Grad-CAM is
 model attribution, not validated malignant-cell localization. Softmax scores are
 uncalibrated, and outputs are academic image screening rather than patient diagnosis.
+
+## Hierarchical mode
+
+Select Hierarchical subtypes explicitly; binary remains the default. The shared hierarchical runtime uses a separate cached model pair and one RLock through inference/rendering. Both target selectors affect attribution only. Performance sections read saved subtype and gated results. The utility never trains or evaluates datasets. Technical tests are separate from academic evidence. See docs/14_HIERARCHICAL_CLASSIFICATION.md.

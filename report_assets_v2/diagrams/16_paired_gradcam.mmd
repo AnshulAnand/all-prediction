@@ -1,0 +1,12 @@
+flowchart TD
+  n0["One preprocessed image"]
+  n1["Stage-specific forward activation at features.8"]
+  n2["Selected class-logit gradient; input requires_grad"]
+  n3["Spatially averaged channel weights"]
+  n4["ReLU / zero-safe normalization / resize"]
+  n5["Separate binary and conditional subtype overlays; finally remove hooks"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5

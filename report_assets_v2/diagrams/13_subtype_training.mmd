@@ -1,0 +1,12 @@
+flowchart TD
+  n0["1926 train / 412 validation; no test iteration"]
+  n1["Initial 3 head epochs"]
+  n2["Continue to max 10 head epochs; patience 3"]
+  n3["Fine-tune features.7/.8; max 5 epochs; LR 1e-5"]
+  n4["Lowest validation loss across phase checkpoints"]
+  n5["Freeze selection hash before test"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5

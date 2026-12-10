@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Project overview — what to say and what exists
 
 **Project:** Deep Learning-Based Detection of Acute Lymphoblastic Leukemia from Microscopic Blood Smear Images. **Status:** Phase 1 is implemented and has a saved, measured run. Phases 2 and 3 are plans. This is an academic computer-aided **image-screening** prototype, not a patient diagnosis system.

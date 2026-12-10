@@ -126,3 +126,7 @@ Thus identical ALL recall concealed a substantial specificity gap. The first two
 CNN epochs had majority-class-level accuracy; three epochs are an initial
 baseline, not evidence of convergence. This result describes these two saved
 runs and does not isolate pretraining from architectural and budget differences.
+
+## Relationship to the major-project extension
+
+This remains the preserved binary comparison. The new subtype classifier and four-category hierarchy are separate tasks with different denominators; this custom CNN was not trained as a subtype baseline. See [the extension guide](14_HIERARCHICAL_CLASSIFICATION.md).

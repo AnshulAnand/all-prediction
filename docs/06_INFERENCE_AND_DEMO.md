@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Single-image inference and an emergency demo
 
 All commands below are for **PowerShell on this Windows machine**. Run from the `all-detection` directory. No training is required for a demo because the local checkpoint already exists.

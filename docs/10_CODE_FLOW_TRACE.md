@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Code flow trace: one train image and one test image
 
 This trace names **real paths from the saved split manifest**. Shape statements follow the implemented transforms and model head. Exact random augmentation choices, intermediate feature values, logits, loss contributions, and gradients for a particular training pass were **not logged** and must not be invented.

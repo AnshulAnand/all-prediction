@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Results and metrics: what the files actually say
 
 Evidence: [`outputs/metrics/training_history.json`](../outputs/metrics/training_history.json), [`outputs/metrics/test_metrics.json`](../outputs/metrics/test_metrics.json), the saved split CSV, checkpoint, and generated PNGs. The notebook displays these saved artifacts. No external or patient-level test results exist in this repository.

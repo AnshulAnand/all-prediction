@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "task_id": "all_subtype",
+  "class_names": [
+    "Early",
+    "Pre",
+    "Pro"
+  ],
+  "seed": 42,
+  "batch_size": 16,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "loss": "unweighted CrossEntropyLoss",
+  "initial_epochs": 3,
+  "protocol": "bounded",
+  "head_max_epochs": 10,
+  "fine_tune_max_epochs": 5,
+  "head_patience": 3,
+  "fine_tune_patience": 2,
+  "min_delta": 0.0001,
+  "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "preprocessing": {
+    "image_size": 224,
+    "rgb": true,
+    "resize": "bilinear_antialias",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "pretraining": "IMAGENET1K_V1",
+  "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+  "num_workers": 0,
+  "image_size": 224,
+  "phase": "fine_tune",
+  "requested_epochs": 5,
+  "parent_checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_continuation\\best_subtype.pth",
+  "parent_sha256": "f6d44fa1350ffebfac817865ef431d09fa2b9f0a6eaabeaf4b7824fe6ef39f9d",
+  "device": "cpu",
+  "environment": {
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0+cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "torch_threads": 6,
+    "cuda_available": false
+  },
+  "started_utc": "2026-12-10T10:55:50.876215+00:00",
+  "total_parameters": 4011391,
+  "trainable_parameters": 1133235,
+  "fit_wall_seconds": 265.9475716999732,
+  "training_seconds": 265.64359460026026,
+  "completed_epochs": 5
+}

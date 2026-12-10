@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "task_id": "all_subtype",
+  "class_names": [
+    "Early",
+    "Pre",
+    "Pro"
+  ],
+  "seed": 42,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "loss": "unweighted CrossEntropyLoss",
+  "initial_epochs": 3,
+  "protocol": "bounded",
+  "head_max_epochs": 10,
+  "fine_tune_max_epochs": 5,
+  "head_patience": 3,
+  "fine_tune_patience": 2,
+  "min_delta": 0.0001,
+  "checkpoint_selection": "strict minimum validation loss; ties earlier phase/epoch",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "preprocessing": {
+    "image_size": 224,
+    "rgb": true,
+    "resize": "bilinear_antialias",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "pretraining": "IMAGENET1K_V1",
+  "frozen_parameters_batchnorm_policy": "running statistics update in train mode",
+  "num_workers": 0,
+  "image_size": 224,
+  "phase": "head_initial",
+  "requested_epochs": 3,
+  "parent_checkpoint": null,
+  "parent_sha256": null,
+  "device": "cpu",
+  "environment": {
+    "python": "3.13.2",
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0+cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "torch_threads": 6,
+    "cuda_available": false
+  },
+  "started_utc": "2026-12-10T10:45:42.406553+00:00",
+  "total_parameters": 4011391,
+  "trainable_parameters": 3843,
+  "fit_wall_seconds": 152.93331400002353,
+  "training_seconds": 152.76691560004838,
+  "completed_epochs": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.443033659468992,
+      "train_accuracy": 0.885773624091381,
+      "val_loss": 0.2711770407204489,
+      "val_accuracy": 0.9830097087378641,
+      "seconds": 51.373273300006986
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.19128103060638174,
+      "train_accuracy": 0.9631360332294912,
+      "val_loss": 0.18203932466437517,
+      "val_accuracy": 0.9805825242718447,
+      "seconds": 51.192641200032085
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1372123532237046,
+      "train_accuracy": 0.9698857736240913,
+      "val_loss": 0.13899778133457147,
+      "val_accuracy": 0.9854368932038835,
+      "seconds": 50.20100110000931
+    }
+  ]
+}

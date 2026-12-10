@@ -1,0 +1,20 @@
+{
+  "metrics_match_prediction_records": true,
+  "all_figures_exist_and_decode": true,
+  "figure_count": 83,
+  "diagram_count": 9,
+  "source_figure_copies_byte_identical": true,
+  "json_valid": true,
+  "academic_scope_clean": true,
+  "notebook_executed_without_saved_errors": true,
+  "historical_preservation": {
+    "protected_files": 178,
+    "all_unchanged": true,
+    "changed": []
+  },
+  "core_tests_passed": 22,
+  "package_files": 138,
+  "archive": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\report_assets_v2.zip",
+  "archive_sha256": "e61e4c882f96a02df1ba3b67fcb08d990d1a15672ed6e23d8ba505c65b7475a4",
+  "archive_bytes": 26330871
+}

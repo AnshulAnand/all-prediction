@@ -126,4 +126,75 @@ def load_dashboard(root: Path = config.PROJECT_ROOT) -> dict:
         if len(known) == 1 and int(known.iloc[0].label) == case.get("actual_label"):
             examples[case["title"]] = {**case, "actual_class": config.CLASS_NAMES[int(known.iloc[0].label)]}
     return {"splits": splits, "models": rows, "examples": examples,
-            "report": report, "warnings": warnings}
+            "report": report, "warnings": warnings, "hierarchical": load_hierarchical_dashboard(root, splits)}
+
+
+def load_hierarchical_dashboard(root=config.PROJECT_ROOT, splits=None):
+    """Select only metrics tied to the explicitly configured model selection."""
+    from .experiment_artifacts import SELECTION_PATH
+    from .baseline import sha256
+    root=Path(root)
+    selection_path=root/SELECTION_PATH.relative_to(config.PROJECT_ROOT)
+    result={'selection_path':str(selection_path),'selection':None,'subtype':None,'hierarchy':None,
+            'examples':{},'report':None,'histories':[],'warnings':[]}
+    if not selection_path.is_file():
+        result['warnings'].append('A finalized subtype selection is not available.')
+        return result
+    try:
+        selection=json.loads(selection_path.read_text(encoding='utf-8'))
+        result['selection']=selection
+        digest=sha256(selection_path)
+        for section,base,task in [('subtype',selection_path.parent/'evaluations','all_subtype'),
+                                  ('hierarchy',root/'outputs/hierarchical','hard_hierarchy')]:
+            for path in sorted(base.glob('*/metrics.json'),key=lambda p:p.stat().st_mtime_ns,reverse=True):
+                try: value=json.loads(path.read_text(encoding='utf-8'))
+                except (OSError,ValueError): continue
+                if value.get('selection_sha256')==digest and value.get('task_id')==task:
+                    result[section]=value;break
+        for phase in ['head_initial','head_continuation','fine_tune']:
+            path=selection_path.parent/phase/'training_history.json'
+            if path.is_file():result['histories'].append(json.loads(path.read_text(encoding='utf-8')))
+        if result['hierarchy']:
+            reports=Path(result['hierarchy']['evaluation_dir'])/'report_examples'
+            paths=sorted(reports.glob('*/report_examples.json'),key=lambda p:p.stat().st_mtime_ns,reverse=True)
+            if paths:
+                result['report']=json.loads(paths[0].read_text(encoding='utf-8'))
+                for case in result['report'].get('cases',[]):
+                    known=splits.loc[(splits.path==case.get('path'))&(splits.split=='test')] if splits is not None else []
+                    if len(known)==1 and known.iloc[0].source_class==case.get('actual_class'):
+                        result['examples'][case['case'].replace('_',' ').title()]=case
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        result['warnings'].append(f'Hierarchical artifacts unavailable: {error}')
+    return result
+
+
+def hierarchical_signature(selection_path, binary_checkpoint=config.MODEL_PATH):
+    """Cache identities include selection bytes and both checkpoint identities."""
+    from .baseline import sha256
+    values=[]
+    for path in (Path(binary_checkpoint),Path(selection_path)):
+        values.extend([str(path.resolve()),path.stat().st_mtime_ns if path.is_file() else None,
+                       sha256(path) if path.is_file() else None])
+    if Path(selection_path).is_file():
+        try:
+            path=Path(json.loads(Path(selection_path).read_text())['selected']['checkpoint'])
+            values.extend([str(path),path.stat().st_mtime_ns if path.is_file() else None,
+                           sha256(path) if path.is_file() else None])
+        except (ValueError,KeyError):values.append('invalid-selection')
+    return tuple(values)
+
+
+@dataclass
+class HierarchicalAppRuntime:
+    engine: object
+
+    def analyze(self,image,binary_target=None,subtype_target=None,actual_class=None):
+        from .hierarchical_outputs import visualization_bytes
+        with self.engine.lock:
+            result=self.engine.infer(image,gradcam=True,binary_target=binary_target,subtype_target=subtype_target)
+            return result,visualization_bytes(result,actual_class)
+
+
+def create_hierarchical_runtime(selection_path):
+    from .hierarchical import HierarchicalRuntime
+    return HierarchicalAppRuntime(HierarchicalRuntime(selection_path,binary_checkpoint=config.MODEL_PATH))

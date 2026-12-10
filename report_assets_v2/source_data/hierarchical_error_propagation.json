@@ -1,0 +1,8 @@
+{
+  "stage1_false_positive": 6,
+  "stage1_false_negative": 1,
+  "stage2_subtype_error": 3,
+  "correct": 479,
+  "stage2_invocations": 419,
+  "test_images": 489
+}

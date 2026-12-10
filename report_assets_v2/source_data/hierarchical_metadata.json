@@ -1,0 +1,41 @@
+{
+  "task_id": "hard_hierarchy",
+  "decision_policy": "hard_hierarchy",
+  "evaluation_dir": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7",
+  "selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+  "selection_sha256": "3aa7e0c96b3c52c8e9a82b13e9402333b5daa3023dc782eabfc21e2ded5a5e3d",
+  "binary_checkpoint_sha256": "5d099bc6db9397fe1496d4f4d944ecd1060d40aa1199dcc478f64c8b8f012ebf",
+  "subtype_checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "device": "cpu",
+  "stage2_invocations": 419,
+  "error_propagation": {
+    "stage1_false_positive": 6,
+    "stage1_false_negative": 1,
+    "stage2_subtype_error": 3,
+    "correct": 479
+  },
+  "binary_metrics": {
+    "accuracy": 0.9856850715746421,
+    "precision": 0.9856801909307876,
+    "recall": 0.9975845410628019,
+    "f1": 0.9915966386554622,
+    "true_negative": 69,
+    "false_positive": 6,
+    "false_negative": 1,
+    "true_positive": 413,
+    "confusion_matrix": [
+      [
+        69,
+        6
+      ],
+      [
+        1,
+        413
+      ]
+    ],
+    "positive_class": "ALL",
+    "test_images": 489
+  },
+  "score_semantics": "hard gate is primary; final_class_score is an uncalibrated product for subtype outputs"
+}

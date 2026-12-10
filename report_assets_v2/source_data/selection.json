@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "task_id": "all_subtype",
+  "class_names": [
+    "Early",
+    "Pre",
+    "Pro"
+  ],
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "protocol": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\protocol.json",
+  "selected": {
+    "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\fine_tune\\best_subtype.pth",
+    "checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+    "checkpoint_size_bytes": 25424119,
+    "epoch": 4,
+    "phase": "fine_tune",
+    "validation": {
+      "loss": 0.030862468086834093,
+      "accuracy": 0.9927184466019418
+    }
+  },
+  "candidates": [
+    {
+      "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_initial\\best_subtype.pth",
+      "checkpoint_sha256": "1e2deffcf1fea87b97e0d5541a81647dba1b92ddbe329de9be5205d5b3fab4b4",
+      "checkpoint_size_bytes": 16375463,
+      "epoch": 3,
+      "phase": "head_initial",
+      "validation": {
+        "loss": 0.13899778133457147,
+        "accuracy": 0.9854368932038835
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\head_continuation\\best_subtype.pth",
+      "checkpoint_sha256": "f6d44fa1350ffebfac817865ef431d09fa2b9f0a6eaabeaf4b7824fe6ef39f9d",
+      "checkpoint_size_bytes": 16375719,
+      "epoch": 10,
+      "phase": "head_continuation",
+      "validation": {
+        "loss": 0.053438049569291976,
+        "accuracy": 0.9927184466019418
+      }
+    },
+    {
+      "checkpoint": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\fine_tune\\best_subtype.pth",
+      "checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+      "checkpoint_size_bytes": 25424119,
+      "epoch": 4,
+      "phase": "fine_tune",
+      "validation": {
+        "loss": 0.030862468086834093,
+        "accuracy": 0.9927184466019418
+      }
+    }
+  ],
+  "selection_policy": "strict minimum validation loss; ties earlier phase/epoch",
+  "frozen_before_test_evaluation": true,
+  "created_utc": "2026-12-10T11:00:17.209158+00:00"
+}

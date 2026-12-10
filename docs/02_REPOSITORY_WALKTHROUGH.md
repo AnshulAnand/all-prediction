@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Repository walkthrough
 
 This is the meaningful tree. `.venv/`, `.cache/`, `.git/`, `__pycache__/`, and notebook caches are generated infrastructure and omitted. The dataset itself lives at the external path in `src/config.py`.

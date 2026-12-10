@@ -1,0 +1,8 @@
+flowchart TD
+  A["RGB; preprocess once"] --> B["Binary EfficientNet"]
+  B --> C{"Benign or ALL?"}
+  C -->|Benign| D["Final Benign; skip subtype"]
+  C -->|ALL| E["Subtype EfficientNet"]
+  E --> F["Early / Pre / Pro argmax"]
+  B --> G["Binary Grad-CAM"]
+  E --> H["Subtype Grad-CAM"]

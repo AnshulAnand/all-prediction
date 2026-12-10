@@ -1,0 +1,50 @@
+{
+  "core_tests_passed": 22,
+  "subtype_test_images": 414,
+  "hierarchy_test_images": 489,
+  "metrics_recomputed_from_predictions": true,
+  "stage1_predictions_match_historical": true,
+  "stage2_invocations": 419,
+  "gradcam_smokes": [
+    {
+      "source": "Benign",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Benign\\WBC-Benign-002.jpg",
+      "final_class": "Benign",
+      "subtype_executed": false,
+      "probability_tolerance": 1e-06
+    },
+    {
+      "source": "Early",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Early\\WBC-Malignant-Early-001.jpg",
+      "final_class": "Early",
+      "subtype_executed": true,
+      "probability_tolerance": 1e-06
+    },
+    {
+      "source": "Pre",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pre\\WBC-Malignant-Pre-007.jpg",
+      "final_class": "Pre",
+      "subtype_executed": true,
+      "probability_tolerance": 1e-06
+    },
+    {
+      "source": "Pro",
+      "path": "C:\\Users\\anand\\Downloads\\archive\\Original\\Pro\\WBC-Malignant-Pro-013.jpg",
+      "final_class": "Pro",
+      "subtype_executed": true,
+      "probability_tolerance": 1e-06
+    }
+  ],
+  "all_targets_verified": true,
+  "hooks_remaining": 0,
+  "inference_state_unchanged": true,
+  "selection_before_test": true,
+  "subtype_evaluation_dir": "outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97",
+  "hierarchy_evaluation_dir": "outputs\\hierarchical\\evaluation_20261210T110111_fd292ae7",
+  "no_experiment_training_or_split_regeneration_in_audit": true,
+  "preservation": {
+    "protected_files": 178,
+    "all_unchanged": true,
+    "changed": []
+  }
+}

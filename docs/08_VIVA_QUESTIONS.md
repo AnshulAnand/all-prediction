@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Repository-specific viva questions (72)
 
 **How to use this:** answer with the **Short** line first. Give **Further** only if asked. “Evidence” points to the repository or, for general concepts, a primary reference. Tags indicate revision priority, not a prediction that faculty must ask that question.

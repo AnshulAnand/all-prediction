@@ -1,0 +1,41 @@
+{
+  "tests_passed": 8,
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_streamlit_app.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_hierarchical_app.py",
+        "-v"
+      ],
+      "returncode": 0
+    }
+  ],
+  "existing_local_server_health": {
+    "status": 200,
+    "body": "ok"
+  },
+  "screenshots_generated": false,
+  "included_in_academic_package": false
+}

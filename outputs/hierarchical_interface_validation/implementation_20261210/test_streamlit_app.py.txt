@@ -1,0 +1,18 @@
+Using device: cpu
+Using device: cpu
+Using device: cpu
+
+test_app_missing_checkpoint_and_example_are_actionable (test_streamlit_app.ApplicationTests.test_app_missing_checkpoint_and_example_are_actionable) ... 2026-12-10 16:37:33.108 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-10 16:37:37.942 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_app_real_example_selection_repeated_target_and_statistics (test_streamlit_app.ApplicationTests.test_app_real_example_selection_repeated_target_and_statistics) ... 2026-12-10 16:37:43.974 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_dashboard_matches_actual_artifacts (test_streamlit_app.ApplicationTests.test_dashboard_matches_actual_artifacts) ... ok
+test_missing_artifacts_and_checkpoint (test_streamlit_app.ApplicationTests.test_missing_artifacts_and_checkpoint) ... ok
+test_real_concurrent_repeated_requests_and_download (test_streamlit_app.ApplicationTests.test_real_concurrent_repeated_requests_and_download) ... ok
+test_upload_validation_and_actual_benign_all_uploads (test_streamlit_app.ApplicationTests.test_upload_validation_and_actual_benign_all_uploads) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 47.422s
+
+OK

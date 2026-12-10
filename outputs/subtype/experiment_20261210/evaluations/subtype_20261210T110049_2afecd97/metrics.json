@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "class_names": [
+    "Early",
+    "Pre",
+    "Pro"
+  ],
+  "test_images": 414,
+  "accuracy": 0.9927536231884058,
+  "balanced_accuracy": 0.9931966449207829,
+  "per_class": {
+    "Early": {
+      "precision": 0.9931972789115646,
+      "recall": 0.9864864864864865,
+      "f1-score": 0.9898305084745763,
+      "support": 148
+    },
+    "Pre": {
+      "precision": 0.9863013698630136,
+      "recall": 0.993103448275862,
+      "f1-score": 0.9896907216494846,
+      "support": 145
+    },
+    "Pro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 121
+    }
+  },
+  "macro": {
+    "precision": 0.9931662162581928,
+    "recall": 0.9931966449207829,
+    "f1-score": 0.9931737433746869,
+    "support": 414.0
+  },
+  "weighted": {
+    "precision": 0.9927702799735473,
+    "recall": 0.9927536231884058,
+    "f1-score": 0.9927537920130738,
+    "support": 414.0
+  },
+  "confusion_matrix": [
+    [
+      146,
+      2,
+      0
+    ],
+    [
+      1,
+      144,
+      0
+    ],
+    [
+      0,
+      0,
+      121
+    ]
+  ],
+  "classification_report": {
+    "Early": {
+      "precision": 0.9931972789115646,
+      "recall": 0.9864864864864865,
+      "f1-score": 0.9898305084745763,
+      "support": 148.0
+    },
+    "Pre": {
+      "precision": 0.9863013698630136,
+      "recall": 0.993103448275862,
+      "f1-score": 0.9896907216494846,
+      "support": 145.0
+    },
+    "Pro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 121.0
+    },
+    "accuracy": 0.9927536231884058,
+    "macro avg": {
+      "precision": 0.9931662162581928,
+      "recall": 0.9931966449207829,
+      "f1-score": 0.9931737433746869,
+      "support": 414.0
+    },
+    "weighted avg": {
+      "precision": 0.9927702799735473,
+      "recall": 0.9927536231884058,
+      "f1-score": 0.9927537920130738,
+      "support": 414.0
+    }
+  },
+  "zero_division": 0,
+  "balanced_accuracy_definition": "mean recall of classes with nonzero actual support",
+  "no_predicted_samples": [],
+  "task_id": "all_subtype",
+  "selection": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\selection.json",
+  "selection_sha256": "3aa7e0c96b3c52c8e9a82b13e9402333b5daa3023dc782eabfc21e2ded5a5e3d",
+  "checkpoint_sha256": "3ef78446ca349b7b3dccf0a29363ee409c34a5d69f305316d08e3420e0b5d27f",
+  "split_sha256": "a51889da07f7e07b350e0e1a9a0c2f4dcb7ed2c1ad8d9617de1d5c6f59e58b1b",
+  "device": "cpu",
+  "denominator": "all ground-truth ALL test images, independent of Stage 1",
+  "evaluation_dir": "C:\\Users\\anand\\OneDrive\\Desktop\\Work Space\\mini project 7th sem\\all-detection\\outputs\\subtype\\experiment_20261210\\evaluations\\subtype_20261210T110049_2afecd97",
+  "total_parameters": 4011391,
+  "trainable_parameters": 1133235,
+  "inference_requires_grad_parameters": 3843
+}

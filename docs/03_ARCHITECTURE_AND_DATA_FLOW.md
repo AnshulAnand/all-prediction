@@ -1,3 +1,5 @@
+> Historical Phase 1 teaching notes. The original binary architecture and numerical results below describe that experiment. For current Grad-CAM, CNN comparison and implemented hierarchical subtype classification, use [the current technical guide](14_HIERARCHICAL_CLASSIFICATION.md) and [versioned results](../report_assets_v2/FINAL_RESULTS.md). Statements about future work below are historical, not current completion status.
+
 # Architecture and exact data flow
 
 **Scope:** This traces the implemented Phase 1 CLI. The values below come from [`src/config.py`](../src/config.py), the source functions, the saved manifest, and the checkpoint. Code in this file is short *excerpts* for explanation; the linked source is authoritative.

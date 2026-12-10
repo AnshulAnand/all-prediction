@@ -1,0 +1,16 @@
+{
+  "metrics_match_prediction_records": true,
+  "all_figures_exist_and_decode": true,
+  "figure_count": 83,
+  "diagram_count": 9,
+  "source_figure_copies_byte_identical": true,
+  "json_valid": true,
+  "academic_scope_clean": true,
+  "notebook_executed_without_saved_errors": true,
+  "historical_preservation": {
+    "protected_files": 178,
+    "all_unchanged": true,
+    "changed": []
+  },
+  "core_tests_passed": 22
+}

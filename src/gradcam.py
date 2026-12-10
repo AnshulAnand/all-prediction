@@ -18,7 +18,7 @@ def normalize_heatmap(values: torch.Tensor) -> torch.Tensor:
 
 
 def gradcam_forward(model, tensor: torch.Tensor, size: tuple[int, int],
-                    target_class: int | None = None):
+                    target_class: int | None = None, *, num_classes: int = 2):
     """One forward, class-logit gradient, and a float32 HxW map in [0,1].
 
     Capture the final Conv2dNormActivation block output (after its SiLU),
@@ -27,13 +27,15 @@ def gradcam_forward(model, tensor: torch.Tensor, size: tuple[int, int],
     """
     if torch.is_inference_mode_enabled():
         raise ValueError("Call Grad-CAM outside torch.inference_mode()")
+    if not isinstance(num_classes,int) or isinstance(num_classes,bool) or num_classes<2:
+        raise ValueError("num_classes must be an integer of at least two")
     if tensor.ndim != 4 or tensor.shape[0] != 1 or tensor.shape[1] != 3:
         raise ValueError("Grad-CAM requires one RGB tensor [1,3,H,W]")
     if not torch.isfinite(tensor).all() or min(size) < 1:
         raise ValueError("Input must be finite and image dimensions positive")
     if target_class is not None and (not isinstance(target_class, int) or isinstance(target_class, bool)
-                                     or target_class not in (0, 1)):
-        raise ValueError("Target class must be 0 (Benign) or 1 (ALL)")
+                                     or not 0 <= target_class < num_classes):
+        raise ValueError(f"Target class must be an integer in [0,{num_classes - 1}]")
     layer = model.get_submodule(TARGET_LAYER)
     captured = []
     model.eval()
@@ -42,8 +44,9 @@ def gradcam_forward(model, tensor: torch.Tensor, size: tuple[int, int],
         with torch.enable_grad():
             inputs = tensor.detach().clone().requires_grad_(True)
             logits = model(inputs)
-            if logits.shape != (1, 2) or not torch.isfinite(logits).all():
-                raise ValueError("Expected finite two-class logits")
+            if logits.shape != (1, num_classes) or not torch.isfinite(logits).all():
+                description = "two-class" if num_classes == 2 else f"{num_classes}-class"
+                raise ValueError(f"Expected finite {description} logits")
             if len(captured) != 1 or captured[0].ndim != 4:
                 raise ValueError("Expected one spatial activation tensor")
             activations = captured[0]

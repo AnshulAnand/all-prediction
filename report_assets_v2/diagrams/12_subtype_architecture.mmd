@@ -1,0 +1,12 @@
+flowchart TD
+  n0["N x 3 x 224 x 224"]
+  n1["ImageNet EfficientNet-B0 features"]
+  n2["N x 1280 x 7 x 7 at features.8"]
+  n3["Adaptive average pool -> N x 1280"]
+  n4["Dropout 0.2 -> Linear(1280,3)"]
+  n5["Early / Pre / Pro logits"]
+  n0 --> n1
+  n1 --> n2
+  n2 --> n3
+  n3 --> n4
+  n4 --> n5

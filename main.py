@@ -58,22 +58,68 @@ def evaluate(splits, batch_size: int):
 def main():
     parser = argparse.ArgumentParser(description="Academic ALL cell-image screening experiment")
     parser.add_argument("command", choices=["prepare", "train", "evaluate", "predict", "all",
-                                           "train-cnn", "evaluate-cnn", "compare"])
+                                           "train-cnn", "evaluate-cnn", "compare", "train-subtype",
+                                           "evaluate-subtype", "evaluate-hierarchy", "hierarchy-examples"])
     parser.add_argument("--dataset-root", type=Path, default=config.DATASET_ROOT)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--batch-size", type=int, default=config.BATCH_SIZE)
     parser.add_argument("--image", type=Path)
     parser.add_argument("--gradcam", action="store_true", help="Explain the predicted EfficientNet class")
     parser.add_argument("--target-class", choices=["Benign", "ALL"], help="Explain this class instead")
+    parser.add_argument("--binary-target-class", choices=["Benign", "ALL"])
+    parser.add_argument("--subtype-target-class", choices=["Early", "Pre", "Pro"])
+    parser.add_argument("--subtype", action="store_true", help="Use hard-gated subtype classification")
+    parser.add_argument("--selection", type=Path, help="Explicit validation-selected subtype model record")
+    parser.add_argument("--evaluation-dir", type=Path)
+    parser.add_argument("--protocol", choices=["initial", "bounded"], default="bounded")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--stop-after", choices=["initial", "selection"], default="selection")
     parser.add_argument("--show", action="store_true", help="Open Grad-CAM figure in the Windows image viewer")
     parser.add_argument("--learning-rate", type=float, default=config.LEARNING_RATE)
     parser.add_argument("--run-dir", type=Path, default=config.PROJECT_ROOT / "outputs" / "custom_cnn")
     parser.add_argument("--comparison-dir", type=Path, default=config.PROJECT_ROOT / "outputs" / "comparison")
     args = parser.parse_args()
+    if args.target_class is not None and args.binary_target_class is not None:
+        parser.error("Use only one of --target-class and --binary-target-class")
+    args.target_class = args.target_class or args.binary_target_class
+    if args.subtype and args.command != "predict":
+        parser.error("--subtype requires predict")
+    if args.resume and args.command != "train-subtype":
+        parser.error("--resume requires train-subtype")
+    if args.selection is not None and not (args.command in {"evaluate-subtype","evaluate-hierarchy"}
+                                           or (args.command=="predict" and args.subtype)):
+        parser.error("--selection requires a subtype evaluation or predict --subtype")
+    if args.evaluation_dir is not None and args.command != "hierarchy-examples":
+        parser.error("--evaluation-dir requires hierarchy-examples")
+    if (args.protocol != "bounded" or args.stop_after != "selection") and args.command != "train-subtype":
+        parser.error("Training protocol options require train-subtype")
+    if args.subtype_target_class is not None and not (args.command == "predict" and args.subtype and args.gradcam):
+        parser.error("--subtype-target-class requires predict --subtype --gradcam")
     if (args.gradcam or args.target_class is not None or args.show) and args.command != "predict":
         parser.error("Grad-CAM options require the predict command")
     if (args.target_class is not None or args.show) and not args.gradcam:
         parser.error("--target-class and --show require --gradcam")
+    if args.command == "train-subtype":
+        from src.subtype_experiment import train_subtype
+        if args.run_dir == config.PROJECT_ROOT / "outputs/custom_cnn":
+            parser.error("train-subtype requires an explicit fresh --run-dir under outputs/subtype")
+        value = train_subtype(args.run_dir, args.epochs if args.epochs is not None else 3,
+                              args.batch_size, args.learning_rate, args.protocol,
+                              args.resume, args.stop_after)
+        print(json.dumps(value, indent=2))
+        return
+    if args.command in ("evaluate-subtype", "evaluate-hierarchy"):
+        from src.hierarchical import evaluate_subtype, evaluate_hierarchy
+        from src.experiment_artifacts import SELECTION_PATH
+        evaluate = evaluate_subtype if args.command == "evaluate-subtype" else evaluate_hierarchy
+        print(json.dumps(evaluate(args.selection or SELECTION_PATH, args.batch_size), indent=2))
+        return
+    if args.command == "hierarchy-examples":
+        from src.hierarchical_report import generate_examples
+        if args.evaluation_dir is None:
+            parser.error("hierarchy-examples requires --evaluation-dir")
+        print(json.dumps(generate_examples(args.evaluation_dir), indent=2))
+        return
     if args.command in ("train-cnn", "evaluate-cnn", "compare"):
         from src.baseline import train_cnn, evaluate_cnn, compare_models
         if args.command == "train-cnn":
@@ -87,7 +133,19 @@ def main():
     if args.command == "predict":
         if args.image is None:
             parser.error("predict requires --image PATH")
-        if args.gradcam:
+        if args.subtype:
+            from src.hierarchical import HierarchicalRuntime
+            from src.hierarchical_outputs import serialize_result, save_hierarchical
+            from src.experiment_artifacts import SELECTION_PATH
+            runtime = HierarchicalRuntime(args.selection or SELECTION_PATH)
+            result = runtime.infer(args.image, gradcam=args.gradcam,
+                                   binary_target=args.target_class, subtype_target=args.subtype_target_class)
+            metadata = save_hierarchical(result, str(args.image)) if args.gradcam else serialize_result(result)
+            print(json.dumps(metadata, indent=2))
+            if args.show:
+                from src.gradcam_outputs import show_visualization
+                show_visualization(metadata["files"]["visualization"])
+        elif args.gradcam:
             from src.predict import infer_image
             from src.gradcam_outputs import save_gradcam, show_visualization
             result = infer_image(args.image, gradcam=True, target_class=args.target_class)

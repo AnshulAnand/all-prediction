@@ -151,3 +151,7 @@ so patient leakage remains possible. There is no external, patient-wise or
 clinical validation. Grad-CAM is model attribution, not validated malignant-cell
 localization, and softmax confidence is not calibrated disease probability.
 The app is an academic image-screening prototype, not a diagnostic system.
+
+## Hierarchical extension (technical utility only)
+
+Binary remains the default. Opt-in Hierarchical subtypes mode shares the core inference pipeline, displays separate Stage1 and conditional Stage2 scores, exposes both attribution targets and downloads paired figures. A complete cached pair is serialized with one RLock. Cache identities include selection/checkpoint hashes and timestamps; changed inputs, targets or selection invalidate results. Saved subtype/hierarchical metrics appear in separate task sections. Missing artifacts remain unavailable; no training/evaluation is initiated. Application tests stay outside academic ML verification and the utility is excluded from academic evidence.
