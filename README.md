@@ -81,6 +81,12 @@ Images are converted to RGB, resized to 224 × 224, converted to tensors, and no
 
 ## Windows setup
 
+**Setting up a fresh GitHub clone on another computer? Start with the
+[local setup and run guide](LOCAL_SETUP_AND_RUN.md).** It covers the trained
+checkpoints that are not in Git, exact manifest restoration, machine-local
+selection paths, CLI/interface commands and known portability limits. Cloning and
+installing dependencies alone do not provide the EfficientNet weights.
+
 From the `all-detection` folder in VS Code PowerShell:
 
 ```powershell
